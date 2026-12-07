@@ -3,25 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Information Theory — Summary &amp; MCQ Quiz | Lectures 5 &amp; 6</title>
+<meta name="description" content="A 72-question multiple-choice practice bank for Information Theory: entropy, conditioning, KL divergence and mutual information.">
+<title>Information Theory — 72-Question Practice Bank</title>
 <style>
   :root {
-    --paper: #f6f2ea;
+    --paper: #f5f1e8;
     --card: #fffdf8;
-    --ink: #1c2229;
-    --body: #343c46;
-    --muted: #646c77;
-    --line: #e2dacd;
+    --ink: #1b2229;
+    --body: #37404a;
+    --muted: #69717b;
+    --line: #e2d9c9;
+    --line-strong: #d3c6b2;
     --red: #c8102e;
     --red-dark: #9d0c23;
     --red-soft: #fbe9ec;
     --red-line: #efc2c9;
-    --dark: #17212b;
     --ok: #157347;
-    --ok-soft: #e9f5ef;
+    --ok-soft: #e8f5ee;
+    --ok-line: #bfe1ce;
+    --dark: #161f28;
     --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
     --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --math: "Cambria Math", "STIX Two Math", "Latin Modern Math", Cambria, Georgia, serif;
+    --shadow: 0 1px 0 rgba(27, 34, 41, .03), 0 20px 38px -34px rgba(27, 34, 41, .5);
   }
 
   * { box-sizing: border-box; }
@@ -32,588 +36,380 @@
     color: var(--ink);
     font-family: var(--sans);
     font-size: 16px;
-    line-height: 1.65;
+    line-height: 1.6;
     background:
-      radial-gradient(1100px 560px at 88% -8%, rgba(200, 16, 46, .055), transparent 60%),
-      radial-gradient(900px 480px at -10% 18%, rgba(23, 33, 43, .045), transparent 55%),
+      radial-gradient(1000px 520px at 92% -6%, rgba(200, 16, 46, .055), transparent 60%),
+      radial-gradient(820px 460px at -10% 24%, rgba(23, 33, 43, .04), transparent 55%),
       var(--paper);
   }
 
   .wrap {
     width: 100%;
     max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 26px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 28px);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   /* ---------- Hero ---------- */
   .hero {
     position: relative;
     overflow: hidden;
-    color: #f5efe4;
-    background: linear-gradient(135deg, #131c25 0%, #1c2834 58%, #271b1e 100%);
+    color: #f7f1e7;
+    background: linear-gradient(135deg, #121b24 0%, #1c2834 58%, #2a1b1f 100%);
     border-bottom: 4px solid var(--red);
   }
   .hero::before {
     content: "";
     position: absolute;
-    width: 560px; height: 560px;
-    right: -140px; top: -260px;
+    width: 540px; height: 540px;
+    right: -150px; top: -280px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, .08);
-    box-shadow: 0 0 0 60px rgba(255, 255, 255, .022), 0 0 0 130px rgba(255, 255, 255, .014);
+    box-shadow: 0 0 0 58px rgba(255, 255, 255, .022), 0 0 0 124px rgba(255, 255, 255, .013);
     pointer-events: none;
   }
   .hero::after {
-    content: "H(X) = −Σ p log₂ p";
+    content: "I(X;Y) = H(X) − H(X|Y)";
     position: absolute;
-    right: 2.5%;
-    bottom: -34px;
+    right: 1.5%;
+    bottom: -38px;
     font-family: var(--math);
-    font-size: clamp(60px, 14vw, 170px);
-    color: rgba(255, 255, 255, .035);
+    font-size: clamp(44px, 9vw, 120px);
+    color: rgba(255, 255, 255, .04);
     white-space: nowrap;
     pointer-events: none;
   }
-  .hero .wrap { position: relative; z-index: 1; padding-top: 46px; padding-bottom: 42px; }
-
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(28px, 4.6vw, 48px) clamp(30px, 4.8vw, 50px);
+  }
   .hero-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
+    gap: 14px;
     flex-wrap: wrap;
   }
   .eyebrow {
     margin: 0;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: .19em;
     text-transform: uppercase;
     color: #ff97a2;
   }
-  .print-btn {
+  .hero-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hero-btn, .print-btn {
     appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     border: 1px solid rgba(255, 255, 255, .24);
     background: rgba(255, 255, 255, .07);
     color: #f5efe4;
     font: inherit;
     font-size: 12.5px;
-    font-weight: 700;
+    font-weight: 750;
     letter-spacing: .02em;
     padding: 9px 15px;
     border-radius: 999px;
     cursor: pointer;
+    text-decoration: none;
     transition: background .18s ease, border-color .18s ease;
   }
-  .print-btn:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .4); }
+  .hero-btn.primary { background: var(--red); border-color: var(--red); }
+  .hero-btn:hover, .print-btn:hover { background: rgba(255, 255, 255, .15); border-color: rgba(255, 255, 255, .42); }
+  .hero-btn.primary:hover { background: var(--red-dark); border-color: var(--red-dark); }
 
   h1 {
     margin: 22px 0 0;
     font-family: var(--serif);
     font-weight: 600;
-    font-size: clamp(38px, 6vw, 62px);
-    line-height: 1.04;
+    font-size: clamp(36px, 6.4vw, 62px);
+    line-height: 1.03;
     letter-spacing: -.025em;
     color: #fbf7ef;
   }
-  h1 .red { color: #ff6072; font-style: italic; }
+  h1 .accent { color: #ff6072; font-style: italic; }
   .lede {
     max-width: 720px;
-    margin: 18px 0 0;
-    font-size: 17px;
+    margin: 16px 0 0;
+    font-size: clamp(15px, 1.6vw, 17px);
     line-height: 1.6;
-    color: #cdd5dd;
+    color: #ccd5dd;
   }
-  .lede strong { color: #ffb3bb; }
-
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-  .chips span {
-    display: inline-block;
+  .lede strong { color: #ffb3bb; font-weight: 750; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .hero-chips span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     padding: 6px 12px;
-    border: 1px solid rgba(255, 255, 255, .16);
+    border: 1px solid rgba(255, 255, 255, .15);
     border-radius: 999px;
-    background: rgba(255, 255, 255, .055);
-    font-size: 12px;
-    font-weight: 600;
+    background: rgba(255, 255, 255, .05);
+    font-size: 11.5px;
+    font-weight: 650;
     color: #d9dfe5;
   }
-  .legend {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin: 22px 0 0;
-    font-size: 13px;
-    color: #b9c3cc;
-  }
-  .legend-dot {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    background: #ff4159;
-    box-shadow: 0 0 0 4px rgba(255, 65, 89, .18);
-    flex: none;
-  }
-  .legend strong { color: #ff9aa6; }
+  .hero-chips b { color: #ff9aa6; font-weight: 800; }
 
-  /* ---------- Sticky contents ---------- */
-  .toc {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    background: rgba(246, 242, 234, .93);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-  .toc .wrap {
+  /* ---------- Quiz header ---------- */
+  main { padding-bottom: 26px; }
+  .quiz-head {
     display: flex;
-    align-items: center;
-    gap: 6px;
-    padding-top: 9px;
-    padding-bottom: 9px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .toc .wrap::-webkit-scrollbar { display: none; }
-  .toc-label {
-    flex: none;
-    margin-right: 8px;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: .15em;
-    text-transform: uppercase;
-    color: var(--red);
-  }
-  .toc a {
-    flex: none;
-    padding: 6px 11px;
-    border: 1px solid transparent;
-    border-radius: 999px;
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 12.5px;
-    font-weight: 650;
-    white-space: nowrap;
-    transition: color .15s ease, background .15s ease, border-color .15s ease;
-  }
-  .toc a:hover, .toc a:focus-visible {
-    color: var(--red);
-    background: var(--red-soft);
-    border-color: var(--red-line);
-    outline: none;
-  }
-
-  /* ---------- Sections ---------- */
-  main { padding-bottom: 30px; }
-  section { scroll-margin-top: 68px; }
-
-  .sec-head {
-    display: flex;
-    align-items: flex-start;
+    align-items: flex-end;
+    justify-content: space-between;
     gap: 16px;
-    margin: 54px 0 20px;
+    flex-wrap: wrap;
+    margin: clamp(30px, 4.5vw, 46px) 0 15px;
   }
-  .sec-num {
-    flex: none;
-    width: 44px; height: 44px;
-    display: grid;
-    place-items: center;
-    border-radius: 11px;
-    background: var(--red);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 850;
-    letter-spacing: .04em;
-    box-shadow: 0 8px 18px -10px rgba(200, 16, 46, .7);
-  }
-  .sec-kicker {
-    margin: 1px 0 2px;
+  .kicker {
+    margin: 0 0 4px;
     color: var(--red);
     font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: .16em;
+    font-weight: 850;
+    letter-spacing: .17em;
     text-transform: uppercase;
   }
-  h2 {
-    margin: 0;
+  .quiz-head h2 {
+    margin: 0 0 4px;
     font-family: var(--serif);
     font-weight: 600;
-    font-size: clamp(27px, 3.4vw, 36px);
-    line-height: 1.15;
+    font-size: clamp(28px, 3.6vw, 38px);
+    line-height: 1.12;
     letter-spacing: -.02em;
   }
-  .sec-sub {
-    margin: 5px 0 0;
-    max-width: 760px;
-    color: var(--muted);
-    font-size: 14.5px;
-  }
-
-  .subhead {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 32px 0 12px;
-    padding-left: 12px;
-    border-left: 4px solid var(--red);
-    font-family: var(--serif);
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -.015em;
-  }
-  .subhead .ref {
+  .quiz-head p:last-child { margin: 0; max-width: 650px; color: var(--muted); font-size: 14.5px; }
+  .formula-link {
     flex: none;
-    font-family: var(--sans);
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .grid { display: grid; gap: 15px; }
-  .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 19px 20px 17px;
-    box-shadow: 0 1px 0 rgba(28, 34, 41, .03), 0 18px 34px -30px rgba(28, 34, 41, .45);
-  }
-  .card.accent { border-top: 4px solid var(--red); }
-  .card h3 {
-    margin: 0 0 8px;
-    font-size: 16.5px;
-    line-height: 1.4;
-    letter-spacing: -.01em;
-  }
-  .card p { margin: 0 0 9px; color: var(--body); font-size: 14.6px; line-height: 1.62; }
-  .card p:last-child { margin-bottom: 0; }
-  .card ul li::marker, .card ol li::marker { color: var(--red); }
-  .card-tag {
-    display: block;
-    margin-bottom: 5px;
-    color: var(--red);
-    font-size: 10px;
-    font-weight: 850;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-  }
-
-  .key { color: var(--red); font-weight: 650; }
-  .key-strong { color: var(--red); font-weight: 800; }
-  .note { color: var(--muted); font-size: 13.2px; }
-  .m { font-family: var(--math); font-size: 1.04em; }
-
-  .callout {
-    margin: 18px 0;
-    padding: 16px 19px;
-    border: 1px solid var(--red-line);
-    border-left: 4px solid var(--red);
-    border-radius: 0 12px 12px 0;
-    background: linear-gradient(100deg, var(--red-soft), #fffdf8 78%);
-  }
-  .callout .clabel {
-    display: block;
-    margin-bottom: 4px;
-    color: var(--red);
-    font-size: 10px;
-    font-weight: 850;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-  }
-  .callout p { margin: 0; font-size: 14.8px; color: var(--body); }
-  .callout p + p { margin-top: 7px; }
-  .callout.flush { margin: 0; height: 100%; }
-</style>
-<style>
-  /* ---------- Definitions, formulas ---------- */
-  .deflist { display: grid; grid-template-columns: 158px 1fr; gap: 9px 16px; margin: 12px 0 0; }
-  .deflist dt { color: var(--ink); font-size: 13.5px; font-weight: 750; }
-  .deflist dd { margin: 0; color: var(--body); font-size: 14.2px; line-height: 1.55; }
-
-  .formula {
-    margin: 10px 0 0;
-    padding: 11px 15px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: #fbf8f1;
-    color: #20262d;
-    font-family: var(--math);
-    font-size: 1.12rem;
-    line-height: 1.9;
-    overflow-x: auto;
-  }
-  .formula .flabel {
-    display: block;
-    margin-bottom: 2px;
-    color: var(--red);
-    font-family: var(--sans);
-    font-size: 9.5px;
-    font-weight: 850;
-    letter-spacing: .15em;
-    text-transform: uppercase;
-  }
-  .formula.keyf {
-    border-color: var(--red-line);
-    background: linear-gradient(100deg, var(--red-soft), #fffdf8 82%);
-    box-shadow: inset 3px 0 0 var(--red);
-  }
-  .formula.mini { margin-top: 8px; padding: 9px 12px; font-size: .97rem; line-height: 1.8; }
-  .formula.center { text-align: center; }
-  .formula.center .flabel { text-align: left; }
-
-  /* ---------- Axioms ---------- */
-  .axioms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .axiom {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 14px 16px;
-  }
-  .axiom.wide { grid-column: 1 / -1; }
-  .axiom .ax {
-    display: inline-block;
-    margin-bottom: 7px;
-    padding: 2px 7px;
-    border-radius: 5px;
-    background: var(--red);
-    color: #fff;
-    font-size: 10.5px;
-    font-weight: 850;
-    letter-spacing: .06em;
-  }
-  .axiom p { margin: 0; color: var(--body); font-size: 13.8px; line-height: 1.55; }
-
-  /* ---------- Stats ---------- */
-  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
-  .stat {
-    padding: 14px 16px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--card);
-    text-align: center;
-  }
-  .stat b {
-    display: block;
-    margin-bottom: 3px;
-    color: var(--red);
-    font-family: var(--math);
-    font-size: 1.35rem;
-    font-weight: 600;
-    letter-spacing: .01em;
-  }
-  .stat span { color: var(--muted); font-size: 11.5px; font-weight: 650; letter-spacing: .03em; }
-
-  /* ---------- Tables ---------- */
-  .tbl-wrap {
-    overflow-x: auto;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--card);
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { padding: 9px 13px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  th {
-    background: #faf6ee;
-    color: var(--muted);
-    font-size: 10px;
-    font-weight: 850;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-  }
-  tbody th {
-    background: transparent;
-    color: var(--ink);
-    font-size: 13.5px;
-    font-weight: 700;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-  tr:last-child td { border-bottom: none; }
-  tr:last-child th { border-bottom: none; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-  tr.total td { background: #faf6ee; font-weight: 750; }
-  .sheet td:first-child { font-weight: 750; white-space: nowrap; }
-  .sheet td.formula-cell { font-family: var(--math); font-size: 1.02rem; white-space: nowrap; }
-  .sheet td:last-child { min-width: 240px; }
-
-  /* ---------- Venn ---------- */
-  .venn-wrap {
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
-    gap: 22px;
+    display: inline-flex;
     align-items: center;
-  }
-  .venn-card { padding: 14px; }
-  .venn-card svg { display: block; width: 100%; height: auto; }
-  .read-guide { margin: 0; padding: 0; list-style: none; }
-  .read-guide li {
-    padding: 7px 0 7px 20px;
-    border-bottom: 1px dashed var(--line);
-    color: var(--body);
-    font-size: 13.8px;
-    line-height: 1.5;
-    position: relative;
-  }
-  .read-guide li:last-child { border-bottom: none; }
-  .read-guide li::before {
-    content: "";
-    position: absolute;
-    left: 2px; top: 15px;
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--red);
-  }
-
-  /* ---------- Master identities ---------- */
-  .master {
-    margin-top: 20px;
-    padding: 23px 25px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #18222d, #202c38);
-    color: #f2ede4;
-    box-shadow: 0 24px 44px -30px rgba(23, 33, 43, .85);
-  }
-  .master h3 {
-    margin: 0 0 10px;
-    color: #fff;
-    font-family: var(--serif);
-    font-size: 22px;
-    font-weight: 600;
-  }
-  .master .mrow {
-    padding: 9px 0;
-    border-top: 1px solid rgba(255, 255, 255, .1);
-    font-family: var(--math);
-    font-size: 1.07rem;
-    line-height: 1.85;
-    overflow-x: auto;
-  }
-  .master .hi { color: #ff8d9a; }
-  .master .note { margin: 8px 0 0; color: #b9c1ca; font-size: 12.5px; line-height: 1.5; }
-
-  /* ---------- Traps / recap ---------- */
-  .traps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; counter-reset: trap; }
-  .trap {
-    position: relative;
-    padding: 15px 17px 15px 51px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--card);
-    color: var(--body);
-    font-size: 13.8px;
-    line-height: 1.55;
-  }
-  .trap::before {
-    counter-increment: trap;
-    content: counter(trap);
-    position: absolute;
-    left: 15px; top: 14px;
-    width: 24px; height: 24px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--red);
-    color: #fff;
-    font-size: 11.5px;
-    font-weight: 850;
-  }
-  .trap b { color: var(--red); }
-
-  .recap {
-    margin-top: 18px;
-    border: 1px solid var(--red-line);
-    border-radius: 14px;
-    background: linear-gradient(120deg, var(--red-soft), #fffdf8 70%);
-    padding: 21px 23px;
-  }
-  .recap h3 {
-    margin: 0 0 10px;
-    font-family: var(--serif);
-    font-size: 21px;
-    font-weight: 600;
-  }
-  .recap ol { margin: 0; padding-left: 22px; }
-  .recap li { margin: 6px 0; color: var(--body); font-size: 14.2px; line-height: 1.55; }
-  .recap li::marker { color: var(--red); font-weight: 850; }
-
-  /* ---------- Footer ---------- */
-  footer {
-    margin-top: 46px;
-    border-top: 1px solid var(--line);
-    background: rgba(255, 253, 248, .6);
-  }
-  .foot-inner {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-    padding-top: 22px;
-    padding-bottom: 26px;
-    color: var(--muted);
-    font-size: 12.5px;
-  }
-  .foot-inner p { margin: 0 0 4px; }
-  .foot-inner strong { color: var(--ink); }
-  .to-top { color: var(--red); font-weight: 700; text-decoration: none; white-space: nowrap; }
-  .to-top:hover { text-decoration: underline; }
-
-  /* ---------- MCQ quiz ---------- */
-  .quiz-toolbar {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin: 0 0 16px;
-  }
-  .quiz-btn {
-    appearance: none;
-    border: 1px solid var(--line);
-    background: var(--card);
-    color: var(--ink);
-    font: inherit;
+    gap: 5px;
+    color: var(--red);
     font-size: 12.5px;
     font-weight: 750;
-    letter-spacing: .01em;
-    padding: 8px 13px;
+    text-decoration: none;
+    padding: 7px 12px;
+    border: 1px solid var(--red-line);
+    border-radius: 999px;
+    background: var(--red-soft);
+  }
+  .formula-link svg { width: 12px; height: 12px; }
+  .formula-link:hover { background: #f8dde1; }
+
+  /* ---------- Controls ---------- */
+  .controls {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+  }
+  .search-row { display: flex; gap: 9px; flex-wrap: wrap; }
+  .search-box { position: relative; flex: 1 1 280px; display: flex; align-items: center; }
+  .search-box svg {
+    position: absolute;
+    left: 13px;
+    width: 16px; height: 16px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .search-box input {
+    width: 100%;
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: #fdfaf4;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    padding: 10px 14px 10px 39px;
+  }
+  .search-box input::placeholder { color: #8e959d; }
+  .search-box input:focus, .select-box select:focus, .tool-btn:focus-visible, .chip:focus-visible,
+  .quiz-btn:focus-visible, .next-btn:focus-visible, .formula-link:focus-visible {
+    outline: 3px solid rgba(200, 16, 46, .2);
+    outline-offset: 2px;
+    border-color: var(--red);
+  }
+  .select-box { position: relative; flex: 0 1 185px; }
+  .select-box::after {
+    content: "";
+    position: absolute;
+    right: 14px; top: 50%;
+    width: 7px; height: 7px;
+    border-right: 1.5px solid var(--muted);
+    border-bottom: 1.5px solid var(--muted);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+  .select-box select {
+    appearance: none;
+    width: 100%;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: #fdfaf4;
+    color: var(--body);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 10px 32px 10px 12px;
+    cursor: pointer;
+  }
+  .topic-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 11px;
+  }
+  .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; }
+  .chip {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--line);
+    background: #fdfaf4;
+    color: var(--body);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    padding: 6px 10px;
     border-radius: 999px;
     cursor: pointer;
-    transition: background .18s ease, border-color .18s ease, color .18s ease;
+    white-space: nowrap;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
   }
-  .quiz-btn.primary {
-    background: var(--red);
-    border-color: var(--red);
-    color: #fff;
+  .chip .count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #efe8db;
+    color: var(--muted);
+    font-size: 9.5px;
+    font-weight: 850;
   }
-  .quiz-btn.primary:hover { background: var(--red-dark); border-color: var(--red-dark); }
-  .quiz-btn.ghost:hover { background: var(--red-soft); border-color: var(--red-line); color: var(--red); }
-  .quiz-note { margin: 0 0 0 auto; color: var(--muted); font-size: 12px; }
+  .chip:hover { border-color: var(--red-line); background: var(--red-soft); color: var(--red); }
+  .chip.is-active { background: var(--red); border-color: var(--red); color: #fff; }
+  .chip.is-active .count { background: rgba(255, 255, 255, .2); color: #fff; }
+  .tool-buttons { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+  .tool-btn {
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    padding: 6px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .tool-btn:hover { background: var(--red-soft); border-color: var(--red-line); color: var(--red); }
+  .tool-btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+  .tool-btn.primary:hover { background: var(--red-dark); border-color: var(--red-dark); color: #fff; }
+  .tool-btn.danger:hover { background: var(--red); border-color: var(--red); color: #fff; }
+  .filter-summary { margin: 10px 2px 0; color: var(--muted); font-size: 11.5px; font-weight: 650; letter-spacing: .02em; }
 
-  .mcq-list { display: grid; gap: 14px; }
+  /* ---------- Sticky progress ---------- */
+  .sticky-bar {
+    position: sticky;
+    top: 10px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 15px 0 17px;
+    padding: 11px 15px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(250, 247, 240, .93);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 26px -22px rgba(20, 30, 40, .55);
+  }
+  .score-block { flex: none; }
+  .score-main { display: flex; align-items: baseline; gap: 3px; line-height: 1; }
+  .score-main strong { font-family: var(--serif); font-size: 27px; font-weight: 600; color: var(--red); }
+  .score-total { color: var(--muted); font-size: 11.5px; font-weight: 700; }
+  .score-sub { display: block; margin-top: 3px; color: var(--muted); font-size: 10.5px; font-weight: 600; letter-spacing: .015em; }
+  .progress-block { flex: 1 1 220px; min-width: 170px; }
+  .progress-track { height: 7px; border-radius: 999px; background: #e8e0d4; overflow: hidden; }
+  .progress-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--red), #e1475e);
+    transition: width .28s ease;
+  }
+  .progress-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 650;
+  }
+  .next-btn {
+    appearance: none;
+    flex: none;
+    border: 1px solid var(--red-line);
+    background: var(--red-soft);
+    color: var(--red);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 7px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .next-btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+
+  /* ---------- Question cards ---------- */
+  .mcq-list { display: grid; gap: 13px; }
   .mcq {
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px 20px 17px;
-    box-shadow: 0 1px 0 rgba(28, 34, 41, .03), 0 18px 34px -30px rgba(28, 34, 41, .45);
+    border-left: 4px solid transparent;
+    border-radius: 15px;
+    padding: clamp(16px, 2.2vw, 21px);
+    box-shadow: var(--shadow);
+    transition: border-color .18s ease;
   }
-  .mcq-top { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .mcq[data-state="correct"] { border-left-color: var(--ok); }
+  .mcq[data-state="wrong"] { border-left-color: var(--red); }
+  .mcq-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .mcq-num {
     display: inline-grid;
     place-items: center;
-    min-width: 32px;
-    height: 23px;
+    min-width: 30px;
+    height: 22px;
     padding: 0 7px;
     border-radius: 6px;
     background: var(--red);
     color: #fff;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 850;
     letter-spacing: .06em;
   }
@@ -621,14 +417,30 @@
     color: var(--red);
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: .14em;
+    letter-spacing: .13em;
     text-transform: uppercase;
   }
-  .mcq-status { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 800; }
+  .mcq-status {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 850;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    min-height: 1em;
+  }
   .mcq-status.ok { color: var(--ok); }
   .mcq-status.no { color: var(--red); }
-  .mcq-q { margin: 9px 0 12px; font-size: 16.5px; line-height: 1.45; letter-spacing: -.01em; }
-  .mcq-q .m { font-size: 1.02em; }
+  .mcq-status.revealed { color: var(--muted); }
+  .mcq-q {
+    margin: 9px 0 13px;
+    font-size: clamp(16px, 1.55vw, 17.5px);
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -.012em;
+  }
+  .mcq-q .m { font-weight: 500; }
+  .m { font-family: var(--math); font-size: 1.04em; }
 
   .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .option {
@@ -636,7 +448,7 @@
     display: flex;
     align-items: flex-start;
     gap: 9px;
-    padding: 9px 11px;
+    padding: 10px 12px;
     border: 1px solid var(--line);
     border-radius: 9px;
     background: #fdfaf4;
@@ -647,40 +459,39 @@
     transition: background .15s ease, border-color .15s ease;
   }
   .option:hover { background: var(--red-soft); border-color: var(--red-line); }
-  .option:focus-within { outline: 3px solid rgba(200, 16, 46, .2); outline-offset: 2px; }
-  .option input {
-    position: absolute;
-    width: 1px; height: 1px;
-    opacity: 0;
-  }
+  .option:focus-within { outline: 3px solid rgba(200, 16, 46, .18); outline-offset: 2px; }
+  .option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
   .option .letter {
     flex: none;
-    width: 21px; height: 21px;
+    width: 22px; height: 22px;
     display: inline-grid;
     place-items: center;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-strong);
     border-radius: 50%;
     background: #fff;
     color: var(--muted);
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 850;
     line-height: 1;
   }
-  .option.is-selected { background: var(--red-soft); border-color: var(--red); }
-  .option.is-selected .letter { background: var(--red); border-color: var(--red); color: #fff; }
+  .option-text { flex: 1; }
+  .option .mark { flex: none; font-size: 13px; font-weight: 850; line-height: 1.45; opacity: 0; }
+  .option.is-selected:not(.is-correct):not(.is-wrong) { background: var(--red-soft); border-color: var(--red-line); }
   .option.is-correct { background: var(--ok-soft); border-color: var(--ok); }
   .option.is-correct .letter { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .option.is-correct .mark { color: var(--ok); opacity: 1; }
   .option.is-wrong { background: var(--red-soft); border-color: var(--red); }
   .option.is-wrong .letter { background: var(--red); border-color: var(--red); color: #fff; }
+  .option.is-wrong .mark { color: var(--red); opacity: 1; }
 
-  .answer { margin-top: 11px; border-top: 1px dashed var(--line); padding-top: 3px; }
+  .answer { margin-top: 11px; border-top: 1px dashed var(--line); }
   .answer summary {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 5px 0;
+    padding: 8px 0 2px;
     color: var(--red);
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 750;
     cursor: pointer;
     list-style: none;
@@ -691,10 +502,10 @@
     content: "+";
     display: inline-grid;
     place-items: center;
-    width: 18px; height: 18px;
+    width: 17px; height: 17px;
     border: 1px solid var(--red-line);
     border-radius: 50%;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 850;
     line-height: 1;
   }
@@ -703,13 +514,16 @@
   .answer[open] .summary-open { display: inline; }
   .answer[open] .summary-closed { display: none; }
   .answer-body {
-    margin: 3px 0 2px;
+    margin: 5px 0 1px;
     padding: 11px 13px;
     border-left: 3px solid var(--red);
     border-radius: 0 9px 9px 0;
     background: var(--red-soft);
+    color: var(--body);
+    font-size: 13.5px;
+    line-height: 1.58;
   }
-  .answer-line { margin: 0 0 5px; color: var(--body); font-size: 14px; }
+  .answer-line { margin: 0; }
   .answer-badge {
     display: inline-block;
     margin-right: 6px;
@@ -717,39 +531,247 @@
     border-radius: 5px;
     background: var(--red);
     color: #fff;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 850;
     letter-spacing: .07em;
     text-transform: uppercase;
+    vertical-align: 1px;
   }
-  .explanation { margin: 0; color: var(--body); font-size: 13.5px; line-height: 1.55; }
+
+  /* ---------- Empty state ---------- */
+  .empty-state {
+    padding: 38px 22px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 15px;
+    background: rgba(255, 253, 248, .7);
+    text-align: center;
+  }
+  .empty-state strong { display: block; font-family: var(--serif); font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .empty-state p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+
+  /* ---------- Dashboard ---------- */
+  .dashboard { margin-top: 34px; }
+  .dash-head { margin-bottom: 13px; }
+  .dash-head h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(24px, 3vw, 31px);
+    letter-spacing: -.02em;
+  }
+  .dash-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 13px; }
+  .accuracy-card, .topics-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: clamp(17px, 2.4vw, 23px);
+    box-shadow: var(--shadow);
+  }
+  .accuracy-card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .accuracy-wrap { width: 100%; }
+  .ring {
+    --pct: 0;
+    position: relative;
+    width: 138px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: conic-gradient(var(--ok) calc(var(--pct) * 1%), #e8e0d4 0);
+    transition: background .35s ease;
+  }
+  .ring::before { content: ""; position: absolute; inset: 10px; border-radius: 50%; background: var(--card); }
+  .ring-inner { position: relative; z-index: 1; line-height: 1.15; }
+  .ring-inner strong { display: block; font-family: var(--serif); font-size: 30px; font-weight: 600; color: var(--ink); }
+  .ring-inner span { color: var(--muted); font-size: 9.5px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+  .dash-note { margin: 12px 0 15px; color: var(--muted); font-size: 12.5px; line-height: 1.45; max-width: 250px; }
+  .dash-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; border-top: 1px solid var(--line); padding-top: 12px; }
+  .dash-stats div { padding: 0 5px; border-right: 1px solid var(--line); }
+  .dash-stats div:last-child { border-right: none; }
+  .dash-stats strong { display: block; font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--ink); }
+  .dash-stats span { color: var(--muted); font-size: 9.5px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+  .topics-card h3 {
+    margin: 0 0 13px;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .topic-stats { display: grid; gap: 10px; }
+  .topic-stat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+  .topic-stat-head span:first-child { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+  .topic-stat-head span:last-child { font-size: 10.5px; font-weight: 650; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .mini-track { height: 5px; border-radius: 999px; background: #e8e0d4; overflow: hidden; }
+  .mini-track span { display: block; height: 100%; border-radius: inherit; background: var(--ok); transition: width .3s ease; }
+
+  /* ---------- Formula reference ---------- */
+  .formula-sheet {
+    margin-top: 17px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: rgba(255, 253, 248, .72);
+    overflow: hidden;
+  }
+  .formula-sheet > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 19px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  .formula-sheet > summary::-webkit-details-marker { display: none; }
+  .formula-sheet > summary::before {
+    content: "+";
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 24px; height: 24px;
+    border: 1px solid var(--red-line);
+    border-radius: 50%;
+    color: var(--red);
+    font-size: 15px;
+    font-weight: 850;
+    background: var(--red-soft);
+  }
+  .formula-sheet[open] > summary::before { content: "−"; }
+  .formula-sheet > summary strong { display: block; font-size: 14px; font-weight: 750; }
+  .formula-sheet > summary small { display: block; color: var(--muted); font-size: 11.5px; }
+  .formula-tag {
+    margin-left: auto;
+    flex: none;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #f0e9dd;
+    color: var(--muted);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 0 19px 17px;
+  }
+  .formula-card {
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 13px 14px;
+    background: #fbf8f1;
+  }
+  .formula-card h3 { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--red); }
+  .formula-card .formula { font-family: var(--math); font-size: 1rem; line-height: 1.65; color: #20262d; overflow-x: auto; }
+  .formula-card p { margin: 7px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+  .formula-footnote {
+    margin: 0 19px 19px;
+    padding: 12px 14px;
+    border: 1px solid var(--red-line);
+    border-left: 3px solid var(--red);
+    border-radius: 0 9px 9px 0;
+    background: var(--red-soft);
+    color: var(--body);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    z-index: 100;
+    transform: translate(-50%, 16px);
+    max-width: min(420px, calc(100vw - 32px));
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--dark);
+    color: #f7f1e7;
+    font-size: 12px;
+    font-weight: 650;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Footer ---------- */
+  footer { margin-top: 38px; border-top: 1px solid var(--line); background: rgba(255, 253, 248, .55); }
+  .foot-inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding-top: 20px;
+    padding-bottom: 24px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .foot-inner p { margin: 0 0 3px; }
+  .foot-inner strong { color: var(--ink); }
+  .to-top { color: var(--red); font-weight: 750; text-decoration: none; white-space: nowrap; }
+  .to-top:hover { text-decoration: underline; }
+
+  @keyframes ping {
+    0% { box-shadow: 0 0 0 0 rgba(200, 16, 46, .34); }
+    100% { box-shadow: 0 0 0 14px rgba(200, 16, 46, 0); }
+  }
+  .mcq.pulse { animation: ping .85s ease-out 1; }
 
   /* ---------- Responsive ---------- */
-  @media (max-width: 880px) {
-    .grid.two, .grid.three, .axioms, .traps { grid-template-columns: 1fr; }
-    .venn-wrap { grid-template-columns: 1fr; }
-    .axiom.wide { grid-column: auto; }
-    .stats { grid-template-columns: 1fr; }
-    .deflist { grid-template-columns: 1fr; gap: 3px; }
-    .deflist dt { margin-top: 8px; }
-    .deflist dt:first-child { margin-top: 0; }
+  @media (max-width: 900px) {
+    .formula-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dash-grid { grid-template-columns: 1fr; }
+    .accuracy-card { flex-direction: row; text-align: left; gap: 18px; }
+    .accuracy-card .ring { flex: none; width: 112px; }
+    .dash-note { margin: 0 0 10px; max-width: none; }
+    .accuracy-card > .dash-stats { margin-top: auto; }
+    .accuracy-wrap { display: flex; flex-direction: column; flex: 1; }
   }
-  @media (max-width: 600px) {
-    .wrap { padding: 0 17px; }
-    .hero .wrap { padding-top: 32px; padding-bottom: 32px; }
-    .hero::after { display: none; }
-    .lede { font-size: 15.5px; }
-    .sec-head { margin-top: 40px; gap: 12px; }
-    .sec-num { width: 38px; height: 38px; border-radius: 9px; font-size: 12px; }
-    .subhead { font-size: 19.5px; }
-    .subhead .ref { display: none; }
-    .card { padding: 16px; }
-    .master { padding: 19px 17px; }
-    .toc-label { display: none; }
+  @media (max-width: 760px) {
     .options { grid-template-columns: 1fr; }
-    .quiz-note { margin-left: 0; width: 100%; }
-    .mcq { padding: 16px; }
+    .filter-chips {
+      flex-basis: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .filter-chips::-webkit-scrollbar { display: none; }
+    .tool-buttons { width: 100%; margin-left: 0; }
+    .tool-btn { flex: 1 1 auto; }
+    .select-box { flex: 1 1 100%; }
+    .quiz-head { align-items: flex-start; }
+    .formula-tag { display: none; }
+  }
+  @media (max-width: 620px) {
+    .hero::after { display: none; }
+    .lede { font-size: 15px; }
+    .hero-actions { width: 100%; }
+    .hero-btn, .print-btn { flex: 1; justify-content: center; }
+    .sticky-bar { top: 6px; gap: 10px; padding: 10px 12px; }
+    .score-main strong { font-size: 22px; }
+    .score-sub { font-size: 9.5px; }
+    .progress-block { order: 3; flex-basis: 100%; }
+    .next-btn { margin-left: auto; }
+    .mcq-status { font-size: 9.5px; }
+    .accuracy-card { flex-direction: column; text-align: center; }
+    .dash-note { margin: 10px auto 12px; }
+    .accuracy-card > .dash-stats { width: 100%; }
+    .formula-grid { grid-template-columns: 1fr; }
+    .formula-sheet > summary { padding: 14px 15px; }
+    .formula-grid { padding-inline: 15px; }
+    .formula-footnote { margin-inline: 15px; }
     .foot-inner { flex-direction: column; }
+    .wrap { padding-inline: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
   }
 
   /* ---------- Print ---------- */
@@ -757,1023 +779,1438 @@
   @media print {
     body { background: #fff; font-size: 10.5pt; }
     .wrap { max-width: none; padding: 0; }
-    .hero {
-      background: #fff !important;
-      color: #111 !important;
-      border-bottom: 2px solid var(--red);
-    }
-    .hero::before, .hero::after, .print-btn, .toc, .to-top { display: none !important; }
-    .hero .wrap { padding-top: 0; padding-bottom: 12px; }
+    .hero { background: #fff !important; color: #111 !important; border-bottom: 2px solid var(--red); }
+    .hero::before, .hero::after, .print-btn, .hero-btn, .controls, .sticky-bar,
+    .dashboard, .formula-link, .to-top, .toast { display: none !important; }
+    .hero-inner { padding: 0 0 12px; }
     .eyebrow { color: var(--red); }
     h1 { color: #111; font-size: 30pt; }
-    h1 .red { color: var(--red); }
+    h1 .accent { color: var(--red); }
     .lede { color: #333; }
     .lede strong { color: var(--red); }
-    .chips span { color: #333; border-color: #bbb; background: #fff; }
-    .legend { color: #333; }
-    .legend strong { color: var(--red); }
-    .sec-head { margin-top: 24pt; }
-    .card, .axiom, .trap, .callout, .formula, .master, .recap, .stat, .tbl-wrap { break-inside: avoid; }
-    .mcq { break-inside: avoid; box-shadow: none; }
-    .quiz-toolbar { display: none !important; }
-    .card, .axiom, .trap, .stat, .tbl-wrap { box-shadow: none; }
-    .master { background: #f3f0e9 !important; color: #111 !important; border: 1px solid #ccc; }
-    .master h3, .master .mrow { color: #111 !important; }
-    .master .hi { color: var(--red) !important; }
-    .master .note { color: #444 !important; }
-    .formula { font-size: 10pt; }
-    .formula.mini { font-size: 9pt; }
-    .master .mrow { font-size: 9.5pt; }
+    .hero-chips span { color: #333; border-color: #bbb; background: #fff; }
+    .quiz-head { margin-top: 20pt; }
+    .quiz-head p:last-child { color: #333; }
+    .mcq { break-inside: avoid; box-shadow: none; border-left: 1px solid #ccc; }
+    .mcq[data-state="correct"], .mcq[data-state="wrong"] { border-left: 1px solid #ccc; }
+    .option { break-inside: avoid; }
+    .answer { break-inside: avoid; }
+    .option.is-correct, .option.is-wrong { border-color: #bbb !important; background: #fff !important; }
+    .option.is-correct .mark, .option.is-wrong .mark { color: #111 !important; }
+    .answer-body { background: #f7f4ee; }
+    .formula-sheet { break-inside: avoid; }
     a { color: inherit; text-decoration: none; }
-    .subhead { break-after: avoid; }
     h2, h3 { break-after: avoid; }
-    .venn-wrap { grid-template-columns: 1.1fr .9fr; }
   }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <div class="wrap">
+  <div class="wrap hero-inner">
     <div class="hero-top">
       <p class="eyebrow">Digital Systems · Chapter 3 · Lectures 5 &amp; 6</p>
-      <button class="print-btn" type="button" onclick="window.print()">Print / Save as PDF</button>
+      <div class="hero-actions">
+        <a class="hero-btn primary" href="#quiz">Start practising <span aria-hidden="true">→</span></a>
+        <button class="print-btn" type="button" onclick="window.print()">Print</button>
+      </div>
     </div>
-    <h1>Mathematical Model<br>for <span class="red">Information</span></h1>
-    <p class="lede">Entropy, joint &amp; conditional entropy, relative entropy and mutual information — summarised into one page, with every <strong>must-know point in red</strong>, plus a 16-question quiz with hidden answers.</p>
-    <div class="chips">
-      <span>Lecture 5 · Foundations &amp; entropy</span>
-      <span>Lecture 6 · Entropy relationships</span>
-      <span>36 slides → 1 summary</span>
-      <span>16-question MCQ quiz</span>
-      <span>Printable</span>
+    <h1>Information Theory<br><span class="accent">Question Bank</span></h1>
+    <p class="lede"><strong data-question-total>72</strong> exam-style questions on entropy, conditioning, Kullback–Leibler divergence and mutual information. Pick an answer, see the explanation, and keep score as you work through the chapter.</p>
+    <div class="hero-chips">
+      <span><b data-question-total>72</b> questions</span>
+      <span>Instant feedback</span>
+      <span>Filter by topic</span>
+      <span>Saves progress</span>
+      <span>Works offline</span>
     </div>
-    <p class="legend"><span class="legend-dot"></span> <strong>Red</strong> = key definition, formula, or exam-critical fact.</p>
   </div>
 </header>
 
-<nav class="toc" aria-label="Summary contents">
-  <div class="wrap">
-    <span class="toc-label">Contents</span>
-    <a href="#big-picture">Big picture</a>
-    <a href="#lecture-5">Lecture 5 · Foundations</a>
-    <a href="#lecture-6">Lecture 6 · Relationships</a>
-    <a href="#cheatsheet">Formula cheat sheet</a>
-    <a href="#mcq">MCQ quiz</a>
-    <a href="#traps">Traps &amp; recap</a>
-  </div>
-</nav>
-<main>
-  <div class="wrap">
-
-    <!-- ================= BIG PICTURE ================= -->
-    <section id="big-picture">
-      <div class="sec-head">
-        <div class="sec-num">01</div>
-        <div>
-          <div class="sec-kicker">The whole chapter in one view</div>
-          <h2>Big picture</h2>
-          <p class="sec-sub">Three ideas connect everything in these two lectures.</p>
-        </div>
+<main class="wrap">
+  <section id="quiz" aria-labelledby="quiz-title">
+    <div class="quiz-head">
+      <div>
+        <p class="kicker">Practice bank</p>
+        <h2 id="quiz-title">Test yourself, one question at a time</h2>
+        <p>Every answer is checked instantly and the explanation opens automatically. Use the filters to drill a topic or to revisit only the questions you missed.</p>
       </div>
+      <a class="formula-link" href="#formulas">Formula reference
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6l5 4 5-4"></path></svg>
+      </a>
+    </div>
 
-      <div class="grid three">
-        <article class="card">
-          <span class="card-tag">Shannon's insight</span>
-          <h3>Rare events carry more information</h3>
-          <p>Information is <span class="key">inversely related to probability</span>: the less probable an event, the more information its realisation gives. This is why information sources are modelled as random processes.</p>
-        </article>
-        <article class="card">
-          <span class="card-tag">Entropy</span>
-          <h3>Average information per symbol</h3>
-          <p><span class="key">H(X) measures the average uncertainty</span> of a source. With log base 2 the unit is the <strong>bit</strong>. The uniform distribution produces the maximum entropy.</p>
-        </article>
-        <article class="card">
-          <span class="card-tag">Mutual information</span>
-          <h3>Information shared by two variables</h3>
-          <p><span class="key">I(X;Y) is the reduction in uncertainty about X</span> once Y is known. It is zero exactly when X and Y are independent.</p>
-        </article>
-      </div>
-
-      <div class="callout">
-        <span class="clabel">One-line takeaway</span>
-        <p><span class="key-strong">Probability → uncertainty → information.</span> Entropy measures the uncertainty; joint and conditional entropy extend it to pairs; mutual information measures the uncertainty that two variables share.</p>
-      </div>
-    </section>
-
-    <!-- ================= LECTURE 5 ================= -->
-    <section id="lecture-5">
-      <div class="sec-head">
-        <div class="sec-num">02</div>
-        <div>
-          <div class="sec-kicker">Lecture 5 · Slides 1–17</div>
-          <h2>Foundations &amp; Shannon Entropy</h2>
-          <p class="sec-sub">From random processes and probabilities to the axioms that define entropy.</p>
-        </div>
-      </div>
-
-      <h3 class="subhead">A · Probability toolkit <span class="ref">Slides 3–7</span></h3>
-      <div class="grid two">
-        <article class="card">
-          <span class="card-tag">Random process</span>
-          <h3>X(t): a random experiment repeated over time</h3>
-          <p>A time-varying function that assigns the outcome of a random experiment to each time instant. <span class="key">For a fixed t, X(t) is a random variable.</span></p>
-          <p>It can be continuous or discrete; a real random process is also called a <strong>stochastic process</strong>. Example: a noise source, often modelled as a Gaussian random process.</p>
-        </article>
-        <article class="card">
-          <span class="card-tag">Deterministic vs random</span>
-          <h3>Exact prediction vs probability</h3>
-          <p><strong>Deterministic:</strong> the outcome can be predicted exactly in advance — e.g. <span class="m">F = m·a</span> is known once mass and acceleration are known.</p>
-          <p><strong>Random:</strong> the exact outcome is unknown, but <span class="key">the probability distribution of possible outcomes can still be described</span> — e.g. the number of heads in 10 coin tosses.</p>
-        </article>
-        <article class="card">
-          <span class="card-tag">Events</span>
-          <h3>An event is an outcome or a set of outcomes</h3>
-          <p>Examples: tossing a coin 3 times, <span class="m">A = {HTH, HHT, THH}</span> (exactly two heads); rolling a die, <span class="m">A = {2, 4, 6}</span> (even result); picking a number, <span class="m">A = {X ≤ 8.23}</span>.</p>
-          <p class="note"><span class="key">Probability rule:</span> 0 ≤ P(A) ≤ 1 for every event A.</p>
-        </article>
-        <article class="card">
-          <span class="card-tag">Random variables</span>
-          <h3>A numerical label for an outcome</h3>
-          <p>A random variable is the numerical outcome of a random process. Example: in 3 coin tosses, let <span class="m">X</span> = number of tails, so <span class="m">X ∈ {0, 1, 2, 3}</span>.</p>
-          <p>A <span class="key">discrete random variable</span> has a finite or countable number of distinct values. Listing each value with its probability gives its <strong>probability distribution</strong>.</p>
-        </article>
-      </div>
-
-      <h3 class="subhead">B · Modelling an information source <span class="ref">Slides 8–10</span></h3>
-      <div class="grid two">
-        <article class="card">
-          <span class="card-tag">Shannon, 1948</span>
-          <h3>Sources are random processes</h3>
-          <p>Shannon — the father of information theory — formalised information in <em>A Mathematical Theory of Communication</em> (Bell System Technical Journal, 1948).</p>
-          <p>His inverse link: <span class="key">the realisation of an event gives more information if it is less probable</span>. Information is therefore related to randomness, and a discrete-time source <span class="m">X</span> is modelled by a random process <span class="m">{X<sub>i</sub>}</span>.</p>
-        </article>
-        <article class="card accent">
-          <span class="card-tag">The simplest model</span>
-          <h3>Discrete Memoryless Source (DMS)</h3>
-          <p>All variables <span class="m">X<sub>i</sub></span> are <span class="key">generated independently and according to the same distribution</span>.</p>
-          <p>Because there is no memory, the whole source can be represented by <span class="key">one random variable X</span>, with pmf <span class="m">p(x) = Pr{X = x}</span>.</p>
-          <p class="note">“Memoryless” = independent + identically distributed. This is the key assumption behind Shannon's entropy formula.</p>
-        </article>
-      </div>
-
-      <h3 class="subhead">C · Entropy: from axioms to formula <span class="ref">Slides 11–16</span></h3>
-      <p class="sec-sub" style="margin-top:-4px; margin-bottom:12px;">Shannon searched for a measure <span class="m">H</span> of the <strong>average information received when an event occurs</strong>. The measure must depend only on the probabilities of the emitted symbols.</p>
-
-      <div class="axioms">
-        <article class="axiom">
-          <span class="ax">A.1</span>
-          <p><strong>Calibration:</strong> <span class="m">H<sub>2</sub>(½, ½) = 1 bit</span>. <span class="key">Tossing a fair coin delivers exactly 1 bit of information.</span></p>
-        </article>
-        <article class="axiom">
-          <span class="ax">A.2</span>
-          <p><strong>Continuity:</strong> <span class="m">H<sub>2</sub>(p, 1−p)</span> is continuous in <span class="m">p ∈ [0, 1]</span>. Small changes in the probabilities of a two-outcome experiment produce small changes in its uncertainty.</p>
-        </article>
-        <article class="axiom wide">
-          <span class="ax">A.3</span>
-          <p><strong>Permutation invariance:</strong> <span class="m">H<sub>n</sub>(σ(p<sub>1</sub>,…,p<sub>n</sub>)) = H<sub>n</sub>(p<sub>1</sub>,…,p<sub>n</sub>)</span>. <span class="key">Uncertainty does not depend on which symbol gets which probability</span> — only on the probabilities themselves.</p>
-        </article>
-        <article class="axiom wide">
-          <span class="ax">A.4 · Grouping property</span>
-          <div class="formula mini">
-            H<sub>n</sub>(p<sub>1</sub>, p<sub>2</sub>, …, p<sub>n</sub>) =
-            H<sub>n−1</sub>(p<sub>1</sub>+p<sub>2</sub>, p<sub>3</sub>, …, p<sub>n</sub>)
-            + (p<sub>1</sub>+p<sub>2</sub>) · H<sub>2</sub>( p<sub>1</sub>/(p<sub>1</sub>+p<sub>2</sub>), p<sub>2</sub>/(p<sub>1</sub>+p<sub>2</sub>) )
-          </div>
-          <p style="margin-top:8px;"><span class="m">H<sub>n−1</sub></span> is the information from the experiment with the first two events grouped into one; the second term is the <span class="key">additional information about which of the two occurred</span>.</p>
-        </article>
-        <article class="axiom wide">
-          <span class="ax">P.1</span>
-          <p><strong>Monotonicity:</strong> define <span class="m">A(n) = H(1/n, 1/n, …, 1/n)</span>. Then <span class="m">A(n)</span> is monotonically <span class="key">increasing in n</span>: if all symbols are equally likely, the more symbols there are, the more uncertainty there is about the result.</p>
-        </article>
-      </div>
-
-      <div class="callout">
-        <span class="clabel">Shannon's entropy theorem</span>
-        <p><span class="key-strong">There is exactly one function H<sub>n</sub> satisfying these axioms.</span> For a discrete random variable X with pmf <span class="m">p(x) = Pr{X = x}</span>, it is:</p>
-        <div class="formula keyf center">
-          <span class="flabel">Shannon entropy (bits)</span>
-          H(X) = − <span style="font-size:1.18em;">Σ</span><sub>x∈X</sub> p(x) log<sub>2</sub> p(x)
-        </div>
-      </div>
-
-      <h3 class="subhead">D · The key property of entropy <span class="ref">Slides 15–16</span></h3>
-      <div class="grid two">
-        <article class="card">
-          <h3>Bounded by the alphabet size</h3>
-          <div class="formula">H(X) ≤ log<sub>2</sub> |X|</div>
-          <p>Equality holds <span class="key">if and only if p(x) = 1/|X| for every symbol x</span> — that is, when the distribution is uniform.</p>
-        </article>
-        <article class="card accent">
-          <h3>Uniform = maximum entropy</h3>
-          <p>Among all distributions on an alphabet of size <span class="m">|X|</span>, the <span class="key-strong">uniform distribution gives rise to the maximum entropy</span>.</p>
-          <p class="note">The slides note that this fact hints at the correspondence between information theory and statistical mechanics.</p>
-        </article>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><b>1 bit</b><span>fair coin · H(½, ½)</span></div>
-        <div class="stat"><b>3 bits</b><span>8 equally likely symbols · log₂ 8</span></div>
-        <div class="stat"><b>≈ 2.585 bits</b><span>fair die · log₂ 6</span></div>
-      </div>
-      <p class="note" style="margin-top:8px;">Quick checks using <span class="m">H(X) = log<sub>2</sub>|X|</span> for a uniform source.</p>
-    </section>
-    <!-- ================= LECTURE 6 ================= -->
-    <section id="lecture-6">
-      <div class="sec-head">
-        <div class="sec-num">03</div>
-        <div>
-          <div class="sec-kicker">Lecture 6 · Slides 1–19</div>
-          <h2>Entropy Relationships</h2>
-          <p class="sec-sub">Independence, conditioning, Kullback–Leibler divergence and the information shared by two variables.</p>
-        </div>
-      </div>
-
-      <h3 class="subhead">A · Independence &amp; conditional probability <span class="ref">Slides 3–6</span></h3>
-      <div class="grid two">
-        <article class="card">
-          <span class="card-tag">Independence</span>
-          <h3>Knowing one event does not change the other</h3>
-          <p>Events A and B are independent if <span class="key">knowing that A occurs does not affect the probability that B occurs</span>. Example: the first and second tosses of a coin.</p>
-          <div class="formula">P(A ∩ B) = P(A) · P(B) &nbsp;&nbsp;⇔&nbsp;&nbsp; P(B | A) = P(B)</div>
-          <p style="margin-top:9px;"><span class="key-strong">Disjoint events cannot be independent!</span> If A and B cannot occur together, knowing A occurred forces B not to occur — so the probability changes.</p>
-        </article>
-        <article class="card">
-          <span class="card-tag">Conditional probability</span>
-          <h3>Restrict the sample space to B</h3>
-          <div class="formula">P(A | B) = P(A ∩ B) / P(B)</div>
-          <p style="margin-top:9px;">For events that are <em>not</em> independent, the multiplication rule is:</p>
-          <div class="formula">P(A ∩ B) = P(B | A) · P(A)</div>
-          <p class="note" style="margin-top:9px;"><span class="key">Conditioning changes the denominator</span> from the whole sample space to the conditioning event.</p>
-        </article>
-      </div>
-
-      <article class="card" style="margin-top:15px;">
-        <span class="card-tag">Worked example · an imperfect diagnostic test</span>
-        <h3>A positive test raises the probability from 40% to 75%</h3>
-        <div class="grid two" style="align-items:center;">
-          <div class="tbl-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">100 people</th>
-                  <th scope="col" class="num">Test +</th>
-                  <th scope="col" class="num">Test −</th>
-                  <th scope="col" class="num">Total</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Disease</th><td class="num">30</td><td class="num">10</td><td class="num">40</td></tr>
-                <tr><th scope="row">No disease</th><td class="num">10</td><td class="num">50</td><td class="num">60</td></tr>
-                <tr class="total"><th scope="row">Total</th><td class="num">40</td><td class="num">60</td><td class="num">100</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div>
-            <p class="m" style="font-size:1rem;">P(disease) = 40/100 = <span class="key-strong">0.4</span></p>
-            <p class="m" style="font-size:1rem;">P(disease | test +) = 30/40 = <span class="key-strong">0.75</span></p>
-            <p class="note"><span class="key">The new denominator is the 40 test-positive people</span>, not all 100 people. This is why the conditional probability is larger.</p>
-          </div>
-        </div>
-      </article>
-
-      <h3 class="subhead">B · Joint entropy <span class="ref">Slide 7</span></h3>
-      <div class="grid two">
-        <article class="card">
-          <span class="card-tag">Definition</span>
-          <h3>Uncertainty of a pair of variables</h3>
-          <p>For discrete random variables (X, Y) with joint distribution <span class="m">p(x, y)</span>:</p>
-          <div class="formula keyf">H(X, Y) = − <span style="font-size:1.1em;">Σ</span><sub>x∈X</sub> <span style="font-size:1.1em;">Σ</span><sub>y∈Y</sub> p(x, y) log<sub>2</sub> p(x, y)</div>
-          <p style="margin-top:9px;">It is the entropy of the vector random variable <span class="m">Z = (X, Y)</span>, whose alphabet is the Cartesian product <span class="m">X × Y</span>.</p>
-        </article>
-        <article class="card accent">
-          <span class="card-tag">Independence shortcut</span>
-          <h3>Independent sources: entropies add</h3>
-          <div class="formula keyf">H(X, Y) = H(X) + H(Y)</div>
-          <p style="margin-top:9px;">This holds <span class="key-strong">only when X and Y are independent</span>. In general, add the chain rule terms instead.</p>
-          <p class="note">The m-source definition extends naturally: <span class="m">H(X<sub>1</sub>,…,X<sub>m</sub>) = −Σ … p(x<sub>1</sub>,…,x<sub>m</sub>) log<sub>2</sub> p(x<sub>1</sub>,…,x<sub>m</sub>)</span>.</p>
-        </article>
-      </div>
-
-      <h3 class="subhead">C · Conditional entropy <span class="ref">Slides 8–11</span></h3>
-      <div class="grid two">
-        <article class="card">
-          <span class="card-tag">Definition</span>
-          <h3>What is left to learn about X after Y is known</h3>
-          <div class="formula">H(X | Y = y) = − <span style="font-size:1.1em;">Σ</span><sub>x∈X</sub> p(x | y) log<sub>2</sub> p(x | y)</div>
-          <p style="margin-top:8px;">The conditional entropy is the <span class="key">expected value of these conditional entropies</span>, averaged over Y:</p>
-          <div class="formula keyf">H(X | Y) = <span style="font-size:1.05em;">Σ</span><sub>y∈Y</sub> p(y) · H(X | Y = y)<br><span style="display:inline-block; width:2.1em;"></span>= − <span style="font-size:1.05em;">Σ</span><sub>x</sub><span style="font-size:1.05em;">Σ</span><sub>y</sub> p(x, y) log<sub>2</sub> p(x | y)</div>
-        </article>
-        <article class="card">
-          <span class="card-tag">Chain rule</span>
-          <h3>The pair = one variable + the new information in the other</h3>
-          <div class="formula keyf">H(X, Y) = H(X) + H(Y | X) = H(Y) + H(X | Y)</div>
-          <p style="margin-top:9px;">The information in the pair (X, Y) equals the information in X plus the <span class="key">new information provided by Y once X is known</span> (and symmetrically the other way round).</p>
-          <div class="formula mini">H(X<sub>1</sub>, X<sub>2</sub> | X<sub>3</sub>) = H(X<sub>1</sub> | X<sub>3</sub>) + H(X<sub>2</sub> | X<sub>1</sub>, X<sub>3</sub>)</div>
-        </article>
-      </div>
-
-      <article class="card" style="margin-top:15px;">
-        <h3>Properties of conditional entropy</h3>
-        <ul class="props" style="margin:8px 0 0; padding-left:21px; color:var(--body); font-size:14.2px; line-height:1.7;">
-          <li><strong>Independence:</strong> if X and Y are independent, then <span class="key m">H(X | Y) = H(X)</span>.</li>
-          <li><strong>Conditioning reduces entropy:</strong> <span class="key m">H(X | Y) ≤ H(X)</span> — knowledge of Y can only reduce uncertainty about X.</li>
-          <li><strong>Subadditivity:</strong> <span class="m">H(X, Y) ≤ H(X) + H(Y)</span>.</li>
-          <li><strong>Deterministic processing cannot add information:</strong> for any deterministic function g, <span class="key m">H(g(X)) ≤ H(X)</span>.</li>
-          <li><strong>General chain rule:</strong> <span class="m">H(X<sub>1</sub>,…,X<sub>m</sub>) = Σ<sub>i=1</sub><sup>m</sup> H(X<sub>i</sub> | X<sub>i−1</sub>,…,X<sub>1</sub>)</span>.</li>
-        </ul>
-      </article>
-      <h3 class="subhead">D · Relative entropy (KL divergence) <span class="ref">Slides 12–13</span></h3>
-      <div class="grid two">
-        <article class="card">
-          <span class="card-tag">Definition</span>
-          <h3>The cost of using the wrong distribution</h3>
-          <p>Between two probability mass functions <span class="m">p(x)</span> and <span class="m">q(x)</span>:</p>
-          <div class="formula keyf">D(p ‖ q) = <span style="font-size:1.08em;">Σ</span><sub>x∈X</sub> p(x) log<sub>2</sub> ( p(x) / q(x) )</div>
-          <p style="margin-top:9px;">Also called the <strong>Kullback–Leibler distance</strong> or <strong>divergence</strong>. It measures the <span class="key">inefficiency of assuming that the distribution is q when the true distribution is p</span>.</p>
-          <p class="note">Coding view: if a source really follows p but we build the source coder for q, then <span class="m">D(p‖q)</span> is the <span class="key">extra number of bits we must pay</span> for the encoding.</p>
-        </article>
-        <article class="card accent">
-          <span class="card-tag">Properties</span>
-          <h3>Non-negative, but not symmetric</h3>
-          <div class="formula keyf">D(p ‖ q) ≥ 0 &nbsp;&nbsp; (equality ⇔ p = q)</div>
-          <ul style="margin:11px 0 0; padding-left:20px; color:var(--body); font-size:13.9px; line-height:1.65;">
-            <li><strong>Positivity:</strong> the divergence is zero only when the two distributions are identical.</li>
-            <li><span class="key">D(p‖q) ≠ D(q‖p)</span> in general — it is not a true distance, despite the name.</li>
-            <li><strong>Chain rule:</strong> <span class="m">D(p(x,y) ‖ q(x,y)) = D(p(y) ‖ q(y)) + D(p(x|y) ‖ q(x|y))</span>.</li>
-            <li><strong>Conditional relative entropy</strong> is the average of the conditional KL divergences over <span class="m">p(y)</span>: <span class="m">D(p(x|y)‖q(x|y)) = Σ<sub>y</sub> p(y) Σ<sub>x</sub> p(x|y) log [p(x|y)/q(x|y)]</span>.</li>
-          </ul>
-        </article>
-      </div>
-
-      <h3 class="subhead">E · Mutual information <span class="ref">Slides 14–16</span></h3>
-      <div class="grid two">
-        <article class="card">
-          <span class="card-tag">Definition &amp; meaning</span>
-          <h3>The uncertainty that Y removes from X</h3>
-          <div class="formula keyf">I(X; Y) = H(X) − H(X | Y)</div>
-          <p style="margin-top:9px;">It is the <span class="key">reduction in the uncertainty of X due to knowledge of Y</span> — equivalently, the information the two variables have in common.</p>
-          <p>Useful equivalent forms:</p>
-          <div class="formula mini">
-            I(X;Y) = H(Y) − H(Y|X)<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= H(X) + H(Y) − H(X,Y)<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= D( p(x,y) ‖ p(x)p(y) )
-          </div>
-        </article>
-        <article class="card accent">
-          <span class="card-tag">Properties</span>
-          <h3>Symmetric, non-negative, zero for independence</h3>
-          <ul style="margin:4px 0 0; padding-left:20px; color:var(--body); font-size:14px; line-height:1.75;">
-            <li><strong>Symmetry:</strong> <span class="key m">I(X;Y) = I(Y;X)</span>.</li>
-            <li><strong>Positivity:</strong> <span class="m">I(X;Y) ≥ 0</span>.</li>
-            <li><strong>Independence:</strong> <span class="key m">X, Y independent ⇔ I(X;Y) = 0</span>.</li>
-            <li><strong>KL interpretation:</strong> <span class="m">I(X;Y) = D(p(x,y) ‖ p(x)p(y))</span>. The more the joint distribution differs from the product of the marginals, <span class="key">the more dependent the variables and the larger their common information</span>.</li>
-          </ul>
-        </article>
-      </div>
-
-      <article class="card" style="margin-top:15px;">
-        <h3>Conditional mutual information &amp; chain rule</h3>
-        <p>Conditional mutual information is the reduction in uncertainty about X due to Y <em>when another variable Z is already known</em>:</p>
-        <div class="formula keyf">
-          I(X; Y | Z) = H(X | Z) − H(X | Y, Z)
-          = <span style="font-size:1.03em;">Σ</span><sub>x</sub><span style="font-size:1.03em;">Σ</span><sub>y</sub><span style="font-size:1.03em;">Σ</span><sub>z</sub> p(x,y,z) log<sub>2</sub> [ p(x,y|z) / ( p(x|z) p(y|z) ) ]
-        </div>
-        <p style="margin-top:10px;"><strong>Chain rule for mutual information:</strong></p>
-        <div class="formula">I(X<sub>1</sub>, X<sub>2</sub>, …, X<sub>m</sub> ; Y) = <span style="font-size:1.03em;">Σ</span><sub>i=1</sub><sup>m</sup> I(X<sub>i</sub> ; Y | X<sub>i−1</sub>, …, X<sub>1</sub>)</div>
-      </article>
-
-      <h3 class="subhead">F · Venn diagram <span class="ref">Slides 17–18</span></h3>
-      <div class="venn-wrap">
-        <figure class="card venn-card" style="margin:0;">
-          <svg viewBox="0 0 700 440" role="img" aria-labelledby="venn-title venn-desc">
-            <title id="venn-title">Venn diagram of entropy quantities</title>
-            <desc id="venn-desc">Two overlapping circles: left H of X, right H of Y, intersection mutual information, union joint entropy, left crescent conditional entropy of X given Y, right crescent conditional entropy of Y given X.</desc>
-            <defs>
-              <clipPath id="leftClip"><circle cx="275" cy="225" r="158"/></clipPath>
-            </defs>
-            <circle cx="275" cy="225" r="158" fill="rgba(200,16,46,.075)" stroke="#c8102e" stroke-width="2.5"/>
-            <circle cx="435" cy="225" r="158" fill="rgba(23,33,43,.045)" stroke="#28323d" stroke-width="2.5"/>
-            <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" fill="#1c2229" text-anchor="middle">
-              <text x="194" y="233" font-size="24">H(X|Y)</text>
-              <text x="355" y="233" font-size="24" fill="#c8102e">I(X;Y)</text>
-              <text x="517" y="233" font-size="24">H(Y|X)</text>
-              <text x="355" y="33" font-size="23">H(X,Y)</text>
-              <text x="126" y="414" font-size="22">H(X)</text>
-              <text x="574" y="414" font-size="22">H(Y)</text>
-            </g>
-            <g stroke="#6b737d" stroke-width="1.8" fill="none">
-              <path d="M320 45 L300 92"/>
-              <path d="M390 45 L410 92"/>
-              <path d="M150 390 L196 326"/>
-              <path d="M550 390 L514 326"/>
-            </g>
-            <g fill="#c8102e">
-              <circle cx="300" cy="95" r="3.5"/>
-              <circle cx="410" cy="95" r="3.5"/>
-              <circle cx="197" cy="324" r="3.5"/>
-              <circle cx="513" cy="324" r="3.5"/>
-            </g>
+    <div class="controls">
+      <div class="search-row">
+        <label class="search-box">
+          <span class="visually-hidden">Search questions</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.6-3.6"></path>
           </svg>
-          <figcaption class="note" style="text-align:center; margin-top:4px;">The entropy quantities drawn as sets (Lecture 6, slide 18).</figcaption>
-        </figure>
-        <div>
-          <ul class="read-guide">
-            <li><strong>Left circle</strong> = <span class="m">H(X)</span>, the total uncertainty of X.</li>
-            <li><strong>Right circle</strong> = <span class="m">H(Y)</span>, the total uncertainty of Y.</li>
-            <li><strong>Overlap</strong> = <span class="key m">I(X;Y)</span>, the shared information.</li>
-            <li><strong>Left crescent</strong> = <span class="m">H(X|Y) = H(X) − I(X;Y)</span>.</li>
-            <li><strong>Right crescent</strong> = <span class="m">H(Y|X) = H(Y) − I(X;Y)</span>.</li>
-            <li><strong>Union</strong> = <span class="m">H(X,Y) = H(X) + H(Y) − I(X;Y)</span>.</li>
-          </ul>
-          <div class="callout flush" style="margin-top:14px;">
-            <span class="clabel">Read the diagram like this</span>
-            <p><span class="key-strong">Union adds, intersection shares.</span> The overlap is the mutual information; remove it from a circle to get the conditional entropy.</p>
+          <input id="searchInput" type="search" placeholder="Search questions, topics or formulas…" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="select-box">
+          <span class="visually-hidden">Filter by answer status</span>
+          <select id="statusFilter">
+            <option value="all">Any status</option>
+            <option value="unanswered">Unanswered</option>
+            <option value="wrong">Missed</option>
+            <option value="correct">Correct</option>
+          </select>
+        </label>
+      </div>
+      <div class="topic-row">
+        <div class="filter-chips" id="topicChips" role="group" aria-label="Filter by topic"></div>
+        <div class="tool-buttons">
+          <button class="tool-btn" id="shuffleBtn" type="button">Shuffle</button>
+          <button class="tool-btn" id="revealBtn" type="button">Reveal all</button>
+          <button class="tool-btn danger" id="resetBtn" type="button">Reset</button>
+        </div>
+      </div>
+      <p class="filter-summary" id="filterSummary">Showing all questions</p>
+    </div>
+
+    <div class="sticky-bar">
+      <div class="score-block">
+        <span class="score-main"><strong id="scoreCorrect">0</strong><span class="score-total">/ <span id="scoreTotal">72</span> correct</span></span>
+        <span class="score-sub" id="scoreSub">No answers yet</span>
+      </div>
+      <div class="progress-block">
+        <div class="progress-track" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="72" aria-valuenow="0" id="progressTrack">
+          <span class="progress-fill" id="progressFill"></span>
+        </div>
+        <div class="progress-labels">
+          <span id="answeredLabel">0 of 72 answered</span>
+          <span id="accuracyLabel">0 correct</span>
+        </div>
+      </div>
+      <button class="next-btn" id="nextBtn" type="button">Next unanswered <span aria-hidden="true">→</span></button>
+    </div>
+
+    <div class="mcq-list" id="questionList"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <strong>No questions match</strong>
+      <p>Try a different search or clear the filters to see the whole bank.</p>
+      <button class="tool-btn primary" id="clearFilters" type="button">Clear filters</button>
+    </div>
+  </section>
+
+  <section class="dashboard" aria-labelledby="dash-title">
+    <div class="dash-head">
+      <p class="kicker">Your progress</p>
+      <h2 id="dash-title">How you are doing</h2>
+    </div>
+    <div class="dash-grid">
+      <div class="accuracy-card">
+        <div class="ring" id="accuracyRing">
+          <div class="ring-inner">
+            <strong id="accuracyBig">—</strong>
+            <span>accuracy</span>
+          </div>
+        </div>
+        <div class="accuracy-wrap">
+          <p class="dash-note" id="dashNote">Answer your first question to start tracking accuracy.</p>
+          <div class="dash-stats">
+            <div><strong id="dashCorrect">0</strong><span>correct</span></div>
+            <div><strong id="dashAnswered">0</strong><span>answered</span></div>
+            <div><strong id="dashRemaining">72</strong><span>left</span></div>
           </div>
         </div>
       </div>
-
-      <div class="master">
-        <h3>Master identities — everything on one line</h3>
-        <div class="mrow">
-          H(X,Y) = H(X) + H(Y|X) = H(Y) + H(X|Y) = <span class="hi">H(X) + H(Y) − I(X;Y)</span>
-        </div>
-        <div class="mrow">
-          I(X;Y) = <span class="hi">H(X) − H(X|Y)</span> = H(Y) − H(Y|X) = H(X) + H(Y) − H(X,Y) = D(p(x,y) ‖ p(x)p(y))
-        </div>
-        <div class="mrow">
-          0 ≤ <span class="hi">I(X;Y)</span> ≤ min{ H(X), H(Y) } &nbsp;&nbsp;and&nbsp;&nbsp; <span class="hi">H(X|Y) ≤ H(X)</span>
-        </div>
-        <p class="note">If X and Y are independent: H(X,Y) = H(X) + H(Y), H(X|Y) = H(X), and I(X;Y) = 0.</p>
+      <div class="topics-card">
+        <h3>By topic</h3>
+        <div class="topic-stats" id="topicBreakdown"></div>
       </div>
-    </section>
-    <!-- ================= CHEAT SHEET ================= -->
-    <section id="cheatsheet">
-      <div class="sec-head">
-        <div class="sec-num">04</div>
-        <div>
-          <div class="sec-kicker">One table to revise from</div>
-          <h2>Formula cheat sheet</h2>
-          <p class="sec-sub">All formulas use log base 2, so entropy is measured in bits.</p>
-        </div>
-      </div>
+    </div>
+  </section>
 
-      <div class="tbl-wrap">
-        <table class="sheet">
-          <thead>
-            <tr>
-              <th scope="col">Quantity</th>
-              <th scope="col">Formula</th>
-              <th scope="col">Meaning / watch-out</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Entropy</td>
-              <td class="formula-cell">H(X) = −Σ<sub>x</sub> p(x) log<sub>2</sub> p(x)</td>
-              <td>Average uncertainty per symbol. <span class="key">Maximum = log<sub>2</sub>|X|, reached only by the uniform distribution.</span></td>
-            </tr>
-            <tr>
-              <td>Joint entropy</td>
-              <td class="formula-cell">H(X,Y) = −Σ<sub>x</sub>Σ<sub>y</sub> p(x,y) log<sub>2</sub> p(x,y)</td>
-              <td>Uncertainty of the pair. <span class="key">Equals H(X)+H(Y) only when X and Y are independent.</span></td>
-            </tr>
-            <tr>
-              <td>Conditional entropy</td>
-              <td class="formula-cell">H(X|Y) = Σ<sub>y</sub> p(y) H(X|Y=y)</td>
-              <td>Uncertainty left in X after Y is known. <span class="key">Always H(X|Y) ≤ H(X).</span></td>
-            </tr>
-            <tr>
-              <td>Chain rule</td>
-              <td class="formula-cell">H(X,Y) = H(X) + H(Y|X)</td>
-              <td>Pair uncertainty = one variable + the new information in the other.</td>
-            </tr>
-            <tr>
-              <td>Relative entropy</td>
-              <td class="formula-cell">D(p‖q) = Σ<sub>x</sub> p(x) log<sub>2</sub> [p(x)/q(x)]</td>
-              <td>Extra bits from using q when p is true. <span class="key">D(p‖q) ≥ 0, zero iff p = q; not symmetric.</span></td>
-            </tr>
-            <tr>
-              <td>Mutual information</td>
-              <td class="formula-cell">I(X;Y) = H(X) − H(X|Y)</td>
-              <td>Uncertainty reduction / shared information. <span class="key">Zero iff X and Y are independent.</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ================= MCQ QUIZ ================= -->
-    <section id="mcq">
-      <div class="sec-head">
-        <div class="sec-num">05</div>
-        <div>
-          <div class="sec-kicker">Test yourself · 16 questions</div>
-          <h2>MCQ quiz</h2>
-          <p class="sec-sub">Choose an option to check it instantly. Answers stay hidden until you make a choice or press “Reveal all”.</p>
-        </div>
-      </div>
-
-      <div class="quiz-toolbar">
-        <button class="quiz-btn primary" id="revealAll" type="button">Reveal all answers</button>
-        <button class="quiz-btn ghost" id="resetQuiz" type="button">Reset quiz</button>
-        <p class="quiz-note">Answers are hidden by default.</p>
-      </div>
-
-      <div class="mcq-list">
-
-        <article class="mcq" data-answer="b">
-          <div class="mcq-top">
-            <span class="mcq-num">Q1</span>
-            <span class="mcq-topic">Random processes</span>
-            <span class="mcq-status" aria-live="polite"></span>
-          </div>
-          <h3 class="mcq-q">At a fixed time <span class="m">t</span>, a random process <span class="m">X(t)</span> is:</h3>
-          <div class="options">
-            <label class="option"><input type="radio" name="q1" value="a"><span class="letter">A</span><span>A deterministic constant</span></label>
-            <label class="option"><input type="radio" name="q1" value="b"><span class="letter">B</span><span>A random variable</span></label>
-            <label class="option"><input type="radio" name="q1" value="c"><span class="letter">C</span><span>A probability mass function</span></label>
-            <label class="option"><input type="radio" name="q1" value="d"><span class="letter">D</span><span>A source code</span></label>
-          </div>
-          <details class="answer">
-            <summary><span class="summary-closed">Show answer &amp; explanation</span><span class="summary-open">Hide answer</span></summary>
-            <div class="answer-body">
-              <p class="answer-line"><span class="answer-badge">Answer B</span> At a fixed time, a random process is a random variable.</p>
-              <p class="explanation">Fixing <span class="m">t</span> leaves one random quantity; as <span class="m">t</span> varies, those outcomes form the random process.</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="mcq" data-answer="c">
-          <div class="mcq-top">
-            <span class="mcq-num">Q2</span>
-            <span class="mcq-topic">Shannon's insight</span>
-            <span class="mcq-status" aria-live="polite"></span>
-          </div>
-          <h3 class="mcq-q">According to Shannon's inverse relation between information and probability:</h3>
-          <div class="options">
-            <label class="option"><input type="radio" name="q2" value="a"><span class="letter">A</span><span>More probable events carry more information</span></label>
-            <label class="option"><input type="radio" name="q2" value="b"><span class="letter">B</span><span>Information does not depend on probability</span></label>
-            <label class="option"><input type="radio" name="q2" value="c"><span class="letter">C</span><span>Less probable events carry more information</span></label>
-            <label class="option"><input type="radio" name="q2" value="d"><span class="letter">D</span><span>Only impossible events carry information</span></label>
-          </div>
-          <details class="answer">
-            <summary><span class="summary-closed">Show answer &amp; explanation</span><span class="summary-open">Hide answer</span></summary>
-            <div class="answer-body">
-              <p class="answer-line"><span class="answer-badge">Answer C</span> Information is inversely related to probability.</p>
-              <p class="explanation">A rare event is more surprising, so its realisation conveys more information than an almost certain event.</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="mcq" data-answer="b">
-          <div class="mcq-top">
-            <span class="mcq-num">Q3</span>
-            <span class="mcq-topic">Source modelling</span>
-            <span class="mcq-status" aria-live="polite"></span>
-          </div>
-          <h3 class="mcq-q">A Discrete Memoryless Source (DMS) is characterised by symbols that are:</h3>
-          <div class="options">
-            <label class="option"><input type="radio" name="q3" value="a"><span class="letter">A</span><span>Dependent and differently distributed</span></label>
-            <label class="option"><input type="radio" name="q3" value="b"><span class="letter">B</span><span>Independent and identically distributed</span></label>
-            <label class="option"><input type="radio" name="q3" value="c"><span class="letter">C</span><span>Continuous and Gaussian</span></label>
-            <label class="option"><input type="radio" name="q3" value="d"><span class="letter">D</span><span>Deterministic and periodic</span></label>
-          </div>
-          <details class="answer">
-            <summary><span class="summary-closed">Show answer &amp; explanation</span><span class="summary-open">Hide answer</span></summary>
-            <div class="answer-body">
-              <p class="answer-line"><span class="answer-badge">Answer B</span> A DMS is independent and identically distributed.</p>
-              <p class="explanation">All <span class="m">X<sub>i</sub></span> are generated independently with the same distribution, so one random variable <span class="m">X</span> describes the whole source.</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="mcq" data-answer="b">
-          <div class="mcq-top">
-            <span class="mcq-num">Q4</span>
-            <span class="mcq-topic">Entropy</span>
-            <span class="mcq-status" aria-live="polite"></span>
-          </div>
-          <h3 class="mcq-q">For a fair coin, the entropy <span class="m">H(½, ½)</span> is:</h3>
-          <div class="options">
-            <label class="option"><input type="radio" name="q4" value="a"><span class="letter">A</span><span>0 bits</span></label>
-            <label class="option"><input type="radio" name="q4" value="b"><span class="letter">B</span><span>1 bit</span></label>
-            <label class="option"><input type="radio" name="q4" value="c"><span class="letter">C</span><span>2 bits</span></label>
-            <label class="option"><input type="radio" name="q4" value="d"><span class="letter">D</span><span>4 bits</span></label>
-          </div>
-          <details class="answer">
-            <summary><span class="summary-closed">Show answer &amp; explanation</span><span class="summary-open">Hide answer</span></summary>
-            <div class="answer-body">
-              <p class="answer-line"><span class="answer-badge">Answer B</span> A fair coin delivers exactly 1 bit of information.</p>
-              <p class="explanation"><span class="m">H = −½ log<sub>2</sub>½ − ½ log<sub>2</sub>½ = 1</span> bit. This is axiom A.1, the calibration of the entropy scale.</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="mcq" data-answer="b">
-          <div class="mcq-top">
-            <span class="mcq-num">Q5</span>
-            <span class="mcq-topic">Maximum entropy</span>
-            <span class="mcq-status" aria-live="polite"></span>
-          </div>
-          <h3 class="mcq-q">For a discrete source with alphabet size <span class="m">|X|</span>, entropy is maximised when:</h3>
-          <div class="options">
-            <label class="option"><input type="radio" name="q5" value="a"><span class="letter">A</span><span>One symbol has probability 1</span></label>
-            <label class="option"><input type="radio" name="q5" value="b"><span class="letter">B</span><span>All symbols are equally likely</span></label>
-            <label class="option"><input type="radio" name="q5" value="c"><span class="letter">C</span><span>The source is deterministic</span></label>
-            <label class="option"><input type="radio" name="q5" value="d"><span class="letter">D</span><span>All probabilities are different</span></label>
-          </div>
-          <details class="answer">
-            <summary><span class="summary-closed">Show answer &amp; explanation</span><span class="summary-open">Hide answer</span></summary>
-            <div class="answer-body">
-              <p class="answer-line"><span class="answer-badge">Answer B</span> The uniform distribution maximises entropy.</p>
-              <p class="explanation"><span class="m">H(X) ≤ log<sub>2</sub>|X|</span>, and equality holds exactly when <span class="m">p(x) = 1/|X|</span> for every symbol.</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="mcq" data-answer="b">
-          <div class="mcq-top">
-            <span class="mcq-num">Q6</span>
-            <span class="mcq-topic">Independence</span>
-            <span class="mcq-status" aria-live="polite"></span>
-          </div>
-          <h3 class="mcq-q">Two events A and B are independent when:</h3>
-          <div class="options">
-            <label class="option"><input type="radio" name="q6" value="a"><span class="letter">A</span><span><span class="m">P(A ∩ B) = 0</span></span></label>
-            <label class="option"><input type="radio" name="q6" value="b"><span class="letter">B</span><span><span class="m">P(A ∩ B) = P(A) · P(B)</span></span></label>
-            <label class="option"><input type="radio" name="q6" value="c"><span class="letter">C</span><span><span class="m">P(A | B) = 0</span></span></label>
-            <label class="option"><input type="radio" name="q6" value="d"><span class="letter">D</span><span>A and B are disjoint</span></label>
-          </div>
-          <details class="answer">
-            <summary><span class="summary-closed">Show answer &amp; explanation</span><span class="summary-open">Hide answer</span></summary>
-            <div class="answer-body">
-              <p class="answer-line"><span class="answer-badge">Answer B</span> The product rule defines independence.</p>
-              <p class="explanation">Equivalently, <span class="m">P(B | A) = P(B)</span>: knowing that A occurred does not change the probability of B.</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="mcq" data-answer="b">
-          <div class="mcq-top">
-            <span class="mcq-num">Q7</span>
-            <span class="mcq-topic">Disjoint events</span>
-            <span class="mcq-status" aria-live="polite"></span>
-          </div>
-          <h3 class="mcq-q">Which statement about disjoint events is correct?</h3>
-          <div class="options">
-            <label class="option"><input type="radio" name="q7" value="a"><span class="letter">A</span><span>Disjoint events must be independent</span></label>
-            <label class="option"><input type="radio" name="q7" value="b"><span class="letter">B</span><span>Disjoint events cannot be independent</span></label>
-            <label class="option"><input type="radio" name="q7" value="c"><span class="letter">C</span><span>Disjoint events always have equal probabilities</span></label>
-            <label class="option"><input type="radio" name="q7" value="d"><span class="letter">D</span><span>Independence requires <span class="m">P(A ∩ B) = 0</span></span></label>
-          </div>
-          <details class="answer">
-            <summary><span class="summary-closed">Show answer &amp; explanation</span><span class="summary-open">Hide answer</span></summary>
-            <div class="answer-body">
-              <p class="answer-line"><span class="answer-badge">Answer B</span> Disjoint events cannot be independent.</p>
-              <p class="explanation">If A and B cannot occur together, knowing that A occurred forces the probability of B to zero — so the knowledge changes the probability.</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="mcq" data-answer="c">
-          <div class="mcq-top">
-            <span class="mcq-num">Q8</span>
-            <span class="mcq-topic">Conditional probability</span>
-            <span class="mcq-status" aria-live="polite"></span>
-          </div>
-          <h3 class="mcq-q">In the 100-person example, <span class="m">P(disease) = 0.4</span>, <span class="m">P(test+) = 0.4</span> and <span class="m">P(disease ∩ test+) = 0.3</span>. What is <span class="m">P(disease | test+)</span>?</h3>
-          <div class="options">
-            <label class="option"><input type="radio" name="q8" value="a"><span class="letter">A</span><span>0.3</span></label>
-            <label class="option"><input type="radio" name="q8" value="b"><span class="letter">B</span><span>0.4</span></label>
-            <label class="option"><input type="radio" name="q8" value="c"><span class="letter">C</span><span>0.75</span></label>
-            <label class="option"><input type="radio" name="q8" value="d"><span class="letter">D</span><span>1.0</span></label>
-          </div>
-          <details class="answer">
-            <summary><span class="summary-closed">Show answer &amp; explanation</span><span class="summary-open">Hide answer</span></summary>
-            <div class="answer-body">
-              <p class="answer-line"><span class="answer-badge">Answer C</span> <span class="m">P(disease | test+) = 0.3 / 0.4 = 0.75</span>.</p>
-              <p class="explanation">Condition on the test-positive group: the denominator is <span class="m">P(test+) = 0.4</span>, not the whole population.</p>
-            </div>
-          </details>
-        </article>
-        <article class="mcq" data-answer="a">
-          <div class="mcq-top">
-            <span class="mcq-num">Q9</span>
-            <span class="mcq-topic">Joint entropy</span>
-            <span class="mcq-status" aria-live="polite"></span>
-          </div>
-          <h3 class="mcq-q">If X and Y are independent, the joint entropy <span class="m">H(X,Y)</span> equals:</h3>
-          <div class="options">
-            <label class="option"><input type="radio" name="q9" value="a"><span class="letter">A</span><span><span class="m">H(X) + H(Y)</span></span></label>
-            <label class="option"><input type="radio" name="q9" value="b"><span class="letter">B</span><span><span class="m">H(X) − H(Y)</span></span></label>
-            <label class="option"><input type="radio" name="q9" value="c"><span class="letter">C</span><span><span class="m">H(X | Y)</span></span></label>
-            <label class="option"><input type="radio" name="q9" value="d"><span class="letter">D</span><span>0</span></label>
-          </div>
-          <details class="answer">
-            <summary><span class="summary-closed">Show answer &amp; explanation</span><span class="summary-open">Hide answer</span></summary>
-            <div class="answer-body">
-              <p class="answer-line"><span class="answer-badge">Answer A</span> Independent sources have additive entropies.</p>
-              <p class="explanation"><span class="m">H(X,Y) = H(X) + H(Y|X)</span>, and independence gives <span class="m">H(Y|X) = H(Y)</span>, so <span class="m">H(X,Y) = H(X) + H(Y)</span>.</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="mcq" data-answer="b">
-          <div class="mcq-top">
-            <span class="mcq-num">Q10</span>
-            <span class="mcq-topic">Chain rule</span>
-            <span class="mcq-status" aria-live="polite"></span>
-          </div>
-          <h3 class="mcq-q">Which is the correct chain rule for two random variables?</h3>
-          <div class="options">
-            <label class="option"><input type="radio" name="q10" value="a"><span class="letter">A</span><span><span class="m">H(X,Y) = H(X) + H(Y)</span></span></label>
-            <label class="option"><input type="radio" name="q10" value="b"><span class="letter">B</span><span><span class="m">H(X,Y) = H(X) + H(Y | X)</span></span></label>
-            <label class="option"><input type="radio" name="q10" value="c"><span class="letter">C</span><span><span class="m">H(X,Y) = H(X | Y) − H(Y)</span></span></label>
-            <label class="option"><input type="radio" name="q10" value="d"><span class="letter">D</span><span><span class="m">H(X,Y) = H(X) − H(Y | X)</span></span></label>
-          </div>
-          <details class="answer">
-            <summary><span class="summary-closed">Show answer &amp; explanation</span><span class="summary-open">Hide answer</span></summary>
-            <div class="answer-body">
-              <p class="answer-line"><span class="answer-badge">Answer B</span> <span class="m">H(X,Y) = H(X) + H(Y | X)</span> always.</p>
-              <p class="explanation">The pair carries the information of X plus the new information contributed by Y once X is known. Option A is only a special case for independent variables.</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="mcq" data-answer="b">
-          <div class="mcq-top">
-            <span class="mcq-num">Q11</span>
-            <span class="mcq-topic">Conditioning</span>
-            <span class="mcq-status" aria-live="polite"></span>
-          </div>
-          <h3 class="mcq-q">Which inequality is always true for conditional entropy?</h3>
-          <div class="options">
-            <label class="option"><input type="radio" name="q11" value="a"><span class="letter">A</span><span><span class="m">H(X | Y) ≥ H(X)</span></span></label>
-            <label class="option"><input type="radio" name="q11" value="b"><span class="letter">B</span><span><span class="m">H(X | Y) ≤ H(X)</span></span></label>
-            <label class="option"><input type="radio" name="q11" value="c"><span class="letter">C</span><span><span class="m">H(X | Y) = H(X) + H(Y)</span></span></label>
-            <label class="option"><input type="radio" name="q11" value="d"><span class="letter">D</span><span><span class="m">H(X | Y) = 0</span></span></label>
-          </div>
-          <details class="answer">
-            <summary><span class="summary-closed">Show answer &amp; explanation</span><span class="summary-open">Hide answer</span></summary>
-            <div class="answer-body">
-              <p class="answer-line"><span class="answer-badge">Answer B</span> Conditioning reduces entropy.</p>
-              <p class="explanation">Knowing Y can only reduce the uncertainty about X, so <span class="m">H(X | Y) ≤ H(X)</span>. Equality holds when X and Y are independent.</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="mcq" data-answer="c">
-          <div class="mcq-top">
-            <span class="mcq-num">Q12</span>
-            <span class="mcq-topic">Deterministic processing</span>
-            <span class="mcq-status" aria-live="polite"></span>
-          </div>
-          <h3 class="mcq-q">For any deterministic function <span class="m">g</span>, the entropy <span class="m">H(g(X))</span> satisfies:</h3>
-          <div class="options">
-            <label class="option"><input type="radio" name="q12" value="a"><span class="letter">A</span><span><span class="m">H(g(X)) ≥ H(X)</span></span></label>
-            <label class="option"><input type="radio" name="q12" value="b"><span class="letter">B</span><span><span class="m">H(g(X)) = H(X) + 1</span></span></label>
-            <label class="option"><input type="radio" name="q12" value="c"><span class="letter">C</span><span><span class="m">H(g(X)) ≤ H(X)</span></span></label>
-            <label class="option"><input type="radio" name="q12" value="d"><span class="letter">D</span><span><span class="m">H(g(X)) = 0</span> always</span></label>
-          </div>
-          <details class="answer">
-            <summary><span class="summary-closed">Show answer &amp; explanation</span><span class="summary-open">Hide answer</span></summary>
-            <div class="answer-body">
-              <p class="answer-line"><span class="answer-badge">Answer C</span> Deterministic processing cannot create information.</p>
-              <p class="explanation">A function of <span class="m">X</span> cannot be more uncertain than <span class="m">X</span> itself; at best, it preserves the uncertainty if it is one-to-one.</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="mcq" data-answer="c">
-          <div class="mcq-top">
-            <span class="mcq-num">Q13</span>
-            <span class="mcq-topic">Relative entropy</span>
-            <span class="mcq-status" aria-live="polite"></span>
-          </div>
-          <h3 class="mcq-q">Which statement about the relative entropy <span class="m">D(p ‖ q)</span> is correct?</h3>
-          <div class="options">
-            <label class="option"><input type="radio" name="q13" value="a"><span class="letter">A</span><span>It can be negative</span></label>
-            <label class="option"><input type="radio" name="q13" value="b"><span class="letter">B</span><span>It is always zero</span></label>
-            <label class="option"><input type="radio" name="q13" value="c"><span class="letter">C</span><span>It is non-negative and zero iff <span class="m">p = q</span></span></label>
-            <label class="option"><input type="radio" name="q13" value="d"><span class="letter">D</span><span>It is symmetric: <span class="m">D(p‖q) = D(q‖p)</span></span></label>
-          </div>
-          <details class="answer">
-            <summary><span class="summary-closed">Show answer &amp; explanation</span><span class="summary-open">Hide answer</span></summary>
-            <div class="answer-body">
-              <p class="answer-line"><span class="answer-badge">Answer C</span> <span class="m">D(p ‖ q) ≥ 0</span>, with equality iff <span class="m">p = q</span>.</p>
-              <p class="explanation">It measures the inefficiency of assuming q when p is true — the extra bits paid. It is not symmetric in general, so it is not a true distance.</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="mcq" data-answer="b">
-          <div class="mcq-top">
-            <span class="mcq-num">Q14</span>
-            <span class="mcq-topic">Mutual information</span>
-            <span class="mcq-status" aria-live="polite"></span>
-          </div>
-          <h3 class="mcq-q">Mutual information <span class="m">I(X;Y)</span> can be written as:</h3>
-          <div class="options">
-            <label class="option"><input type="radio" name="q14" value="a"><span class="letter">A</span><span><span class="m">H(X) + H(Y)</span></span></label>
-            <label class="option"><input type="radio" name="q14" value="b"><span class="letter">B</span><span><span class="m">H(X) − H(X | Y)</span></span></label>
-            <label class="option"><input type="radio" name="q14" value="c"><span class="letter">C</span><span><span class="m">H(X | Y) − H(X)</span></span></label>
-            <label class="option"><input type="radio" name="q14" value="d"><span class="letter">D</span><span><span class="m">H(X,Y) + H(X)</span></span></label>
-          </div>
-          <details class="answer">
-            <summary><span class="summary-closed">Show answer &amp; explanation</span><span class="summary-open">Hide answer</span></summary>
-            <div class="answer-body">
-              <p class="answer-line"><span class="answer-badge">Answer B</span> <span class="m">I(X;Y) = H(X) − H(X | Y)</span>.</p>
-              <p class="explanation">This is the reduction in uncertainty about X due to knowledge of Y. Equivalently, <span class="m">I(X;Y) = H(Y) − H(Y|X) = H(X) + H(Y) − H(X,Y)</span>.</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="mcq" data-answer="b">
-          <div class="mcq-top">
-            <span class="mcq-num">Q15</span>
-            <span class="mcq-topic">Mutual information</span>
-            <span class="mcq-status" aria-live="polite"></span>
-          </div>
-          <h3 class="mcq-q"><span class="m">I(X;Y) = 0</span> if and only if:</h3>
-          <div class="options">
-            <label class="option"><input type="radio" name="q15" value="a"><span class="letter">A</span><span>X and Y are disjoint</span></label>
-            <label class="option"><input type="radio" name="q15" value="b"><span class="letter">B</span><span>X and Y are independent</span></label>
-            <label class="option"><input type="radio" name="q15" value="c"><span class="letter">C</span><span><span class="m">X = Y</span></span></label>
-            <label class="option"><input type="radio" name="q15" value="d"><span class="letter">D</span><span><span class="m">H(X) = 0</span></span></label>
-          </div>
-          <details class="answer">
-            <summary><span class="summary-closed">Show answer &amp; explanation</span><span class="summary-open">Hide answer</span></summary>
-            <div class="answer-body">
-              <p class="answer-line"><span class="answer-badge">Answer B</span> Zero mutual information means independence.</p>
-              <p class="explanation">Independent variables share no information: <span class="m">p(x,y) = p(x)p(y)</span>, so the KL form of mutual information is zero.</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="mcq" data-answer="b">
-          <div class="mcq-top">
-            <span class="mcq-num">Q16</span>
-            <span class="mcq-topic">Venn diagram</span>
-            <span class="mcq-status" aria-live="polite"></span>
-          </div>
-          <h3 class="mcq-q">Which relation follows from the Venn diagram of entropy quantities?</h3>
-          <div class="options">
-            <label class="option"><input type="radio" name="q16" value="a"><span class="letter">A</span><span><span class="m">H(X,Y) = H(X) + H(Y) + I(X;Y)</span></span></label>
-            <label class="option"><input type="radio" name="q16" value="b"><span class="letter">B</span><span><span class="m">I(X;Y) = H(X) + H(Y) − H(X,Y)</span></span></label>
-            <label class="option"><input type="radio" name="q16" value="c"><span class="letter">C</span><span><span class="m">H(X | Y) = H(X) + I(X;Y)</span></span></label>
-            <label class="option"><input type="radio" name="q16" value="d"><span class="letter">D</span><span><span class="m">H(X,Y) = H(X|Y) + H(Y|X)</span></span></label>
-          </div>
-          <details class="answer">
-            <summary><span class="summary-closed">Show answer &amp; explanation</span><span class="summary-open">Hide answer</span></summary>
-            <div class="answer-body">
-              <p class="answer-line"><span class="answer-badge">Answer B</span> The overlap is mutual information.</p>
-              <p class="explanation"><span class="m">H(X,Y) = H(X) + H(Y) − I(X;Y)</span>, so rearranging gives <span class="m">I(X;Y) = H(X) + H(Y) − H(X,Y)</span>.</p>
-            </div>
-          </details>
-        </article>
-
-      </div>
-    </section>
-
-
-    <!-- ================= TRAPS & RECAP ================= -->
-    <section id="traps">
-      <div class="sec-head">
-        <div class="sec-num">06</div>
-        <div>
-          <div class="sec-kicker">Avoid the usual mistakes</div>
-          <h2>Exam traps &amp; five-point recap</h2>
-          <p class="sec-sub">These are the distinctions the lecture keeps stressing.</p>
-        </div>
-      </div>
-
-      <div class="traps">
-        <div class="trap"><b>Log base 2 → bits.</b> The slides always use <span class="m">log<sub>2</sub></span>. A fair coin has entropy 1 bit; do not mix in natural logs.</div>
-        <div class="trap"><b>H(X|Y) ≤ H(X), never ≥.</b> Conditioning on extra knowledge cannot increase uncertainty on average.</div>
-        <div class="trap"><b>H(X,Y) = H(X) + H(Y) only for independent sources.</b> Otherwise use the chain rule or subtract <span class="m">I(X;Y)</span>.</div>
-        <div class="trap"><b>I(X;Y) = 0 ⇔ independence.</b> Independent variables share no information; disjoint events, by contrast, are strongly dependent.</div>
-        <div class="trap"><b>H(X|Y) ≠ H(X) − H(Y).</b> The correct relation is <span class="m">H(X|Y) = H(X) − I(X;Y)</span>.</div>
-        <div class="trap"><b>D(p‖q) is not a distance.</b> It is non-negative, but <span class="m">D(p‖q) ≠ D(q‖p)</span> in general.</div>
-        <div class="trap"><b>Maximum entropy is uniform.</b> <span class="m">H(X) ≤ log<sub>2</sub>|X|</span>, with equality iff every symbol has probability <span class="m">1/|X|</span>.</div>
-        <div class="trap"><b>Deterministic processing cannot create information.</b> For any function g, <span class="m">H(g(X)) ≤ H(X)</span>.</div>
-      </div>
-
-      <div class="recap">
-        <h3>If you remember only five things</h3>
-        <ol>
-          <li><span class="key">H(X) = −Σ p log<sub>2</sub> p</span>; the uniform distribution maximises it at <span class="m">log<sub>2</sub>|X|</span>.</li>
-          <li><span class="key">H(X,Y) = H(X) + H(Y|X)</span>; the simple sum <span class="m">H(X) + H(Y)</span> works only when the variables are independent.</li>
-          <li><span class="key">H(X|Y) ≤ H(X)</span>; knowing Y reduces uncertainty about X.</li>
-          <li><span class="key">I(X;Y) = H(X) − H(X|Y) ≥ 0</span>, and it is zero exactly when X and Y are independent.</li>
-          <li><span class="key">D(p‖q) ≥ 0</span>, equals zero iff p = q, and is not symmetric.</li>
-        </ol>
-      </div>
-    </section>
-
-  </div>
+  <details class="formula-sheet" id="formulas">
+    <summary>
+      <span>
+        <strong>Formula reference</strong>
+        <small>Everything you need while practising</small>
+      </span>
+      <span class="formula-tag">log base 2 · bits</span>
+    </summary>
+    <div class="formula-grid">
+      <article class="formula-card">
+        <h3>Entropy</h3>
+        <div class="formula">H(X) = − Σ<sub>x</sub> p(x) log<sub>2</sub> p(x)</div>
+        <p>Average uncertainty per symbol. Maximum <span class="m">log<sub>2</sub>|X|</span>, reached by the uniform distribution.</p>
+      </article>
+      <article class="formula-card">
+        <h3>Joint &amp; chain rule</h3>
+        <div class="formula">H(X,Y) = H(X) + H(Y|X)</div>
+        <p>For independent variables only, <span class="m">H(X,Y) = H(X) + H(Y)</span>.</p>
+      </article>
+      <article class="formula-card">
+        <h3>Conditional entropy</h3>
+        <div class="formula">H(X|Y) = Σ<sub>y</sub> p(y) H(X|Y=y)</div>
+        <p>Always <span class="m">H(X|Y) ≤ H(X)</span>; equality holds when X and Y are independent.</p>
+      </article>
+      <article class="formula-card">
+        <h3>KL divergence</h3>
+        <div class="formula">D(p‖q) = Σ<sub>x</sub> p(x) log<sub>2</sub> [p(x)/q(x)]</div>
+        <p>Non-negative, zero iff <span class="m">p = q</span>, and not symmetric in general.</p>
+      </article>
+      <article class="formula-card">
+        <h3>Mutual information</h3>
+        <div class="formula">I(X;Y) = H(X) − H(X|Y)</div>
+        <p>Shared information. It is zero exactly when X and Y are independent.</p>
+      </article>
+      <article class="formula-card">
+        <h3>Master identity</h3>
+        <div class="formula">H(X,Y) = H(X) + H(Y) − I(X;Y)</div>
+        <p>Union adds; the overlap is <span class="m">I(X;Y)</span>; remove it for a conditional entropy.</p>
+      </article>
+    </div>
+    <p class="formula-footnote"><strong>Exam-critical:</strong> conditioning reduces entropy; deterministic processing cannot add information; <span class="m">I(X;Y) = 0</span> exactly for independent variables; and <span class="m">D(p‖q) ≥ 0</span> is not a distance because it is not symmetric.</p>
+  </details>
 </main>
 
 <footer>
   <div class="wrap foot-inner">
     <div>
       <p><strong>Source:</strong> Digital Systems · Chapter 3 — <em>Mathematical Model for Information</em>, Lectures 5 &amp; 6, Assoc. Prof. Mohamed Ismail.</p>
-      <p>Summary notes · red marks the must-know definitions, formulas and exam-critical facts.</p>
+      <p>Practice bank · <span data-question-total>72</span> questions · progress is saved in this browser.</p>
     </div>
-    <a class="to-top" href="#big-picture">↑ Back to top</a>
+    <a class="to-top" href="#quiz">↑ Back to questions</a>
   </div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-    link.addEventListener('click', function (event) {
-      var href = link.getAttribute('href');
-      var target = href.length > 1 ? document.querySelector(href) : null;
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        if (history.replaceState) history.replaceState(null, '', href);
-      }
-    });
+/* =========================================================
+   Question bank
+   ========================================================= */
+const TOPICS = {
+  foundations: { label: `Foundations` },
+  sources:     { label: `Sources` },
+  entropy:     { label: `Entropy` },
+  probability: { label: `Probability` },
+  joint:       { label: `Joint & conditional` },
+  kl:          { label: `KL divergence` },
+  mutual:      { label: `Mutual information` }
+};
+const TOPIC_ORDER = Object.keys(TOPICS);
+
+const QUESTIONS = [
+  /* ---------- Foundations ---------- */
+  {
+    t: `foundations`,
+    q: `At a fixed time <span class="m">t</span>, a random process <span class="m">X(t)</span> is:`,
+    o: [`A deterministic constant`, `A random variable`, `A probability mass function`, `A source code`],
+    a: 1,
+    x: `Fixing <span class="m">t</span> leaves a single random quantity. As <span class="m">t</span> varies, those outcomes form the random process.`
+  },
+  {
+    t: `foundations`,
+    q: `Which description best defines a random process?`,
+    o: [
+      `A signal whose future values are all known`,
+      `A time-varying function that assigns the outcome of a random experiment to each time instant`,
+      `A list of probabilities that sums to one`,
+      `A deterministic mapping from inputs to outputs`
+    ],
+    a: 1,
+    x: `A random process is a time-indexed family of random outcomes. For each fixed time it is a random variable.`
+  },
+  {
+    t: `foundations`,
+    q: `A real-valued random process is also called a:`,
+    o: [`Stochastic process`, `Stationary code`, `Probability event`, `Sampling function`],
+    a: 0,
+    x: `“Random process” and “stochastic process” are two names for the same idea.`
+  },
+  {
+    t: `foundations`,
+    q: `Which statement correctly contrasts deterministic and random processes?`,
+    o: [
+      `A deterministic process cannot be described by any equation`,
+      `A random process always has a uniform distribution`,
+      `A random process has an unknown exact outcome, but its probability distribution can be described`,
+      `A deterministic process has entropy log₂|X|`
+    ],
+    a: 2,
+    x: `Randomness does not mean “no model”: the distribution of possible outcomes is still known and can be analysed.`
+  },
+  {
+    t: `foundations`,
+    q: `A random variable is best described as:`,
+    o: [
+      `The numerical outcome of a random experiment`,
+      `A constant assigned to every experiment`,
+      `A collection of deterministic time functions`,
+      `The set of all possible events`
+    ],
+    a: 0,
+    x: `A random variable maps each outcome of a random experiment to a numerical value.`
+  },
+  {
+    t: `foundations`,
+    q: `A discrete random variable takes:`,
+    o: [
+      `Any real value in an interval`,
+      `A finite or countably infinite set of distinct values`,
+      `Only the values 0 and 1`,
+      `A value that never changes`
+    ],
+    a: 1,
+    x: `Discrete means finite or countable. Its probability distribution lists each value with its probability.`
+  },
+  {
+    t: `foundations`,
+    q: `A fair coin is tossed three times and <span class="m">A = {HTH, HHT, THH}</span>. What does event A represent?`,
+    o: [`Exactly two heads`, `Exactly two tails`, `At least one head`, `Three heads in a row`],
+    a: 0,
+    x: `Each outcome in A has two heads; these are exactly the three arrangements with two heads.`
+  },
+  {
+    t: `foundations`,
+    q: `For any event <span class="m">A</span>, its probability must satisfy:`,
+    o: [
+      `<span class="m">0 ≤ P(A) ≤ 1</span>`,
+      `<span class="m">P(A) &gt; 1</span>`,
+      `<span class="m">P(A) &lt; 0</span>`,
+      `<span class="m">P(A) = 1</span> always`
+    ],
+    a: 0,
+    x: `Probabilities lie between 0 and 1 inclusive. The endpoints represent an impossible event and a certain event.`
+  },
+  {
+    t: `foundations`,
+    q: `In three coin tosses, let <span class="m">X</span> be the number of tails. The possible values of X are:`,
+    o: [`{1, 2, 3}`, `{0, 1, 2, 3}`, `{0, 1, 2, 3, 4}`, `{H, T}`],
+    a: 1,
+    x: `The number of tails can range from none (0) to all three (3).`
+  },
+  {
+    t: `foundations`,
+    q: `Which of these is a deterministic relationship?`,
+    o: [
+      `The number of heads in 10 coin tosses`,
+      `The noise voltage from a resistor`,
+      `Force, mass and acceleration related by F = m·a for known m and a`,
+      `The next symbol of a DMS`
+    ],
+    a: 2,
+    x: `Once mass and acceleration are known, force is predicted exactly; no probability distribution is needed.`
+  },
+
+  /* ---------- Sources ---------- */
+  {
+    t: `sources`,
+    q: `Shannon's founding paper on information theory (1948) is titled:`,
+    o: [
+      `The Mathematical Theory of Entropy`,
+      `A Mathematical Theory of Communication`,
+      `Information, Coding and Noise`,
+      `Communication Theory of Secrecy Systems`
+    ],
+    a: 1,
+    x: `Published in the Bell System Technical Journal, it introduced the mathematical model of information and entropy.`
+  },
+  {
+    t: `sources`,
+    q: `According to Shannon's inverse relation between information and probability:`,
+    o: [
+      `More probable events carry more information`,
+      `Information does not depend on probability`,
+      `Less probable events carry more information`,
+      `Only impossible events carry information`
+    ],
+    a: 2,
+    x: `A rare event is more surprising, so its realisation conveys more information than an almost certain event.`
+  },
+  {
+    t: `sources`,
+    q: `A Discrete Memoryless Source (DMS) produces symbols that are:`,
+    o: [
+      `Dependent and differently distributed`,
+      `Independent and identically distributed`,
+      `Continuous and Gaussian`,
+      `Deterministic and periodic`
+    ],
+    a: 1,
+    x: `A DMS is i.i.d.: each symbol is independent of the past and follows the same distribution.`
+  },
+  {
+    t: `sources`,
+    q: `In the phrase “memoryless source”, memoryless means:`,
+    o: [
+      `The source has no output alphabet`,
+      `Current symbols depend only on the previous symbol`,
+      `Symbols are independent and identically distributed`,
+      `The source stores the last symbol in memory`
+    ],
+    a: 2,
+    x: `No memory means no dependence on past symbols, and the same distribution applies at every time.`
+  },
+  {
+    t: `sources`,
+    q: `Why can a single random variable <span class="m">X</span> represent an entire DMS?`,
+    o: [
+      `Because the source is deterministic`,
+      `Because all symbols are i.i.d., so the distribution is the same at every position`,
+      `Because the alphabet is always binary`,
+      `Because the source has no probabilities`
+    ],
+    a: 1,
+    x: `Independence and identical distribution make the per-symbol pmf <span class="m">p(x)</span> enough to describe the source.`
+  },
+  {
+    t: `sources`,
+    q: `A discrete-time information source is modelled as:`,
+    o: [
+      `A single constant`,
+      `A random process <span class="m">{X<sub>i</sub>}</span>`,
+      `A Fourier transform`,
+      `A deterministic clock`
+    ],
+    a: 1,
+    x: `The source emits a sequence of random variables; each <span class="m">X<sub>i</sub></span> is the symbol produced at time <span class="m">i</span>.`
+  },
+
+  /* ---------- Entropy ---------- */
+  {
+    t: `entropy`,
+    q: `Which expression is Shannon's entropy for a discrete random variable X?`,
+    o: [
+      `<span class="m">H(X) = Σ p(x) log<sub>2</sub> p(x)</span>`,
+      `<span class="m">H(X) = −Σ p(x) log<sub>2</sub> p(x)</span>`,
+      `<span class="m">H(X) = Σ p(x)<sup>2</sup></span>`,
+      `<span class="m">H(X) = log<sub>2</sub> Σ p(x)</span>`
+    ],
+    a: 1,
+    x: `Entropy is the probability-weighted average of <span class="m">−log<sub>2</sub> p(x)</span>, the information of each outcome.`
+  },
+  {
+    t: `entropy`,
+    q: `When entropy uses base-2 logarithms, its unit is the:`,
+    o: [`Bit`, `Nat`, `Hertz`, `Decibel`],
+    a: 0,
+    x: `<span class="m">log<sub>2</sub></span> gives bits; natural logarithms would give nats. These lectures use bits throughout.`
+  },
+  {
+    t: `entropy`,
+    q: `The entropy <span class="m">H(½, ½)</span> of a fair coin is:`,
+    o: [`0 bits`, `1 bit`, `2 bits`, `4 bits`],
+    a: 1,
+    x: `<span class="m">H = −½ log<sub>2</sub>½ − ½ log<sub>2</sub>½ = 1</span> bit. This is the calibration axiom A.1.`
+  },
+  {
+    t: `entropy`,
+    q: `Which axiom fixes the scale of entropy by stating <span class="m">H<sub>2</sub>(½, ½) = 1</span> bit?`,
+    o: [`Calibration`, `Continuity`, `Permutation invariance`, `Monotonicity`],
+    a: 0,
+    x: `Axiom A.1 calibrates the measure: a fair coin delivers exactly one bit of information.`
+  },
+  {
+    t: `entropy`,
+    q: `The continuity axiom requires that:`,
+    o: [
+      `Entropy is unchanged when probabilities are reordered`,
+      `H<sub>2</sub>(p, 1−p) changes continuously with p`,
+      `Entropy grows with alphabet size`,
+      `Entropy is always an integer`
+    ],
+    a: 1,
+    x: `A small change in the probability p produces a small change in the uncertainty of a two-outcome experiment.`
+  },
+  {
+    t: `entropy`,
+    q: `Permutation invariance of entropy means that:`,
+    o: [
+      `Entropy grows when symbols are reordered`,
+      `Uncertainty depends on the probabilities, not on which symbol receives which probability`,
+      `Only the largest probability matters`,
+      `The alphabet must be sorted`
+    ],
+    a: 1,
+    x: `<span class="m">H<sub>n</sub>(σ(p)) = H<sub>n</sub>(p)</span>: relabelling symbols changes nothing.`
+  },
+  {
+    t: `entropy`,
+    q: `Define <span class="m">A(n) = H(1/n, 1/n, …, 1/n)</span>. The monotonicity property says <span class="m">A(n)</span> is:`,
+    o: [`Constant in n`, `Increasing in n`, `Decreasing in n`, `Zero for every n`],
+    a: 1,
+    x: `With equally likely symbols, more symbols mean more uncertainty. For example <span class="m">A(4)=2</span> bits and <span class="m">A(8)=3</span> bits.`
+  },
+  {
+    t: `entropy`,
+    q: `For a source with alphabet size <span class="m">|X|</span>, the maximum possible entropy is:`,
+    o: [
+      `<span class="m">|X|</span>`,
+      `<span class="m">log<sub>2</sub>|X|</span>`,
+      `<span class="m">|X|/2</span>`,
+      `<span class="m">2<sup>|X|</sup></span>`
+    ],
+    a: 1,
+    x: `<span class="m">H(X) ≤ log<sub>2</sub>|X|</span>. The bound is reached by the uniform distribution.`
+  },
+  {
+    t: `entropy`,
+    q: `The bound <span class="m">H(X) = log<sub>2</sub>|X|</span> is achieved exactly when:`,
+    o: [
+      `One symbol has probability 1`,
+      `All symbols are equally likely`,
+      `The alphabet is binary`,
+      `All probabilities are different`
+    ],
+    a: 1,
+    x: `Uniform probabilities <span class="m">p(x)=1/|X|</span> maximise uncertainty.`
+  },
+  {
+    t: `entropy`,
+    q: `A deterministic source always emits the same symbol. Its entropy is:`,
+    o: [`0 bits`, `1 bit`, `log₂|X| bits`, `Infinite`],
+    a: 0,
+    x: `There is no uncertainty: the outcome has probability 1, and <span class="m">−1·log<sub>2</sub>1 = 0</span>.`
+  },
+  {
+    t: `entropy`,
+    q: `A source has 8 equally likely symbols. Its entropy is:`,
+    o: [`2 bits`, `3 bits`, `6 bits`, `8 bits`],
+    a: 1,
+    x: `<span class="m">H = log<sub>2</sub>8 = 3</span> bits.`
+  },
+  {
+    t: `entropy`,
+    q: `The entropy of a fair six-sided die is approximately:`,
+    o: [`1.585 bits`, `2.000 bits`, `2.585 bits`, `6.000 bits`],
+    a: 2,
+    x: `<span class="m">H = log<sub>2</sub>6 ≈ 2.585</span> bits. It is below 3 bits because six symbols are not a power of two.`
+  },
+  {
+    t: `entropy`,
+    q: `For the binary distribution <span class="m">p = (¼, ¾)</span>, entropy is approximately:`,
+    o: [`0.500 bits`, `0.811 bits`, `1.000 bits`, `1.585 bits`],
+    a: 1,
+    x: `<span class="m">H = −¼log<sub>2</sub>¼ − ¾log<sub>2</sub>¾ ≈ 0.5 + 0.311 = 0.811</span> bits.`
+  },
+  {
+    t: `entropy`,
+    q: `In the grouping property, the term <span class="m">(p<sub>1</sub>+p<sub>2</sub>)·H<sub>2</sub>(p<sub>1</sub>/(p<sub>1</sub>+p<sub>2</sub>), p<sub>2</sub>/(p<sub>1</sub>+p<sub>2</sub>))</span> represents:`,
+    o: [
+      `The entropy of the whole alphabet`,
+      `The extra information about which of the two grouped events occurred`,
+      `The maximum entropy of the source`,
+      `The probability of the pair`
+    ],
+    a: 1,
+    x: `First group the two events, then add the uncertainty about which member of the group actually occurred.`
+  },
+  {
+    t: `entropy`,
+    q: `For a uniform source, increasing the alphabet size from 4 to 8 symbols increases the entropy by:`,
+    o: [`0.5 bit`, `1 bit`, `2 bits`, `4 bits`],
+    a: 1,
+    x: `<span class="m">log<sub>2</sub>8 − log<sub>2</sub>4 = 3 − 2 = 1</span> bit.`
+  },
+  {
+    t: `entropy`,
+    q: `For a binary source with <span class="m">P(X=1)=p</span>, entropy is maximum when:`,
+    o: [`p = 0`, `p = 0.25`, `p = 0.5`, `p = 1`],
+    a: 2,
+    x: `<span class="m">H<sub>2</sub>(p, 1−p) = 1</span> bit at <span class="m">p = 0.5</span>; certainty at p = 0 or p = 1 gives zero entropy.`
+  },
+  {
+    t: `entropy`,
+    q: `For the distribution <span class="m">(½, ⅛, ⅛, ⅛, ⅛)</span>, the entropy is:`,
+    o: [`1.5 bits`, `2 bits`, `2.5 bits`, `3 bits`],
+    a: 1,
+    x: `<span class="m">½·1 + 4·(⅛·3) = 0.5 + 1.5 = 2</span> bits.`
+  },
+
+  /* ---------- Probability ---------- */
+  {
+    t: `probability`,
+    q: `Two events A and B are independent exactly when:`,
+    o: [
+      `<span class="m">P(A ∩ B) = 0</span>`,
+      `<span class="m">P(A ∩ B) = P(A)·P(B)</span>`,
+      `<span class="m">P(A | B) = 0</span>`,
+      `A and B are disjoint`
+    ],
+    a: 1,
+    x: `Equivalently, <span class="m">P(B|A)=P(B)</span>: knowing A does not change the probability of B.`
+  },
+  {
+    t: `probability`,
+    q: `Which statement about disjoint events is correct?`,
+    o: [
+      `Disjoint events must be independent`,
+      `Disjoint events cannot be independent`,
+      `Disjoint events always have equal probabilities`,
+      `Independence requires P(A ∩ B) = 0`
+    ],
+    a: 1,
+    x: `If A and B cannot occur together, observing A forces B to have probability zero, so the knowledge changes the probability.`
+  },
+  {
+    t: `probability`,
+    q: `The conditional probability <span class="m">P(A | B)</span> is defined as:`,
+    o: [
+      `<span class="m">P(A)·P(B)</span>`,
+      `<span class="m">P(A ∩ B) / P(B)</span>`,
+      `<span class="m">P(B | A) / P(A)</span>`,
+      `<span class="m">P(A) + P(B)</span>`
+    ],
+    a: 1,
+    x: `Condition on B: the denominator becomes <span class="m">P(B)</span>, the probability of the conditioning event.`
+  },
+  {
+    t: `probability`,
+    q: `In the 100-person example, <span class="m">P(disease)=0.4</span>, <span class="m">P(test+)=0.4</span> and <span class="m">P(disease ∩ test+)=0.3</span>. What is <span class="m">P(disease | test+)</span>?`,
+    o: [`0.3`, `0.4`, `0.75`, `1.0`],
+    a: 2,
+    x: `<span class="m">P(disease | test+) = 0.3 / 0.4 = 0.75</span>. The denominator is the test-positive group, not the whole population.`
+  },
+  {
+    t: `probability`,
+    q: `If events A and B are independent, then <span class="m">P(A | B)</span> equals:`,
+    o: [`P(A)`, `P(B)`, `P(A)·P(B)`, `0`],
+    a: 0,
+    x: `Independence means conditioning on B gives no new information about A.`
+  },
+  {
+    t: `probability`,
+    q: `For events that are not independent, the multiplication rule is:`,
+    o: [
+      `P(A ∩ B) = P(A) + P(B)`,
+      `P(A ∩ B) = P(B | A)·P(A)`,
+      `P(A ∩ B) = P(A | B) / P(B)`,
+      `P(A ∩ B) = 0`
+    ],
+    a: 1,
+    x: `Rearranging the conditional-probability definition gives <span class="m">P(A∩B)=P(B|A)P(A)</span>.`
+  },
+  {
+    t: `probability`,
+    q: `Two independent fair coins are tossed. What is the probability that both show heads?`,
+    o: [`1/8`, `1/4`, `1/2`, `1`],
+    a: 1,
+    x: `<span class="m">P(HH) = ½ × ½ = ¼</span>.`
+  },
+  {
+    t: `probability`,
+    q: `In the 100-person table, 60 people test negative and 50 of them have no disease. What is <span class="m">P(no disease | test−)</span>?`,
+    o: [`0.50`, `0.60`, `0.833`, `1.00`],
+    a: 2,
+    x: `<span class="m">50/60 ≈ 0.833</span>. The denominator is the test-negative group, not all 100 people.`
+  },
+
+  /* ---------- Joint & conditional ---------- */
+  {
+    t: `joint`,
+    q: `The joint entropy <span class="m">H(X,Y)</span> is the entropy of:`,
+    o: [
+      `X alone`,
+      `The vector random variable <span class="m">(X,Y)</span> with alphabet <span class="m">X×Y</span>`,
+      `Only the more uncertain variable`,
+      `The sum X+Y`
+    ],
+    a: 1,
+    x: `Treat the pair as one vector-valued random variable; its outcomes are the pairs <span class="m">(x,y)</span>.`
+  },
+  {
+    t: `joint`,
+    q: `If X and Y are independent, the joint entropy equals:`,
+    o: [`H(X)+H(Y)`, `H(X)−H(Y)`, `H(X|Y)`, `0`],
+    a: 0,
+    x: `Independence gives <span class="m">H(Y|X)=H(Y)</span>, so <span class="m">H(X,Y)=H(X)+H(Y)</span>.`
+  },
+  {
+    t: `joint`,
+    q: `Which is the correct chain rule for two random variables?`,
+    o: [
+      `H(X,Y) = H(X) + H(Y)`,
+      `H(X,Y) = H(X) + H(Y|X)`,
+      `H(X,Y) = H(X|Y) − H(Y)`,
+      `H(X,Y) = H(X) − H(Y|X)`
+    ],
+    a: 1,
+    x: `The pair carries the information in X plus the new information from Y once X is known. The simple sum is only the independent case.`
+  },
+  {
+    t: `joint`,
+    q: `The conditional entropy <span class="m">H(X|Y)</span> is computed as:`,
+    o: [
+      `<span class="m">H(X) − H(Y)</span>`,
+      `<span class="m">Σ<sub>y</sub> p(y)·H(X|Y=y)</span>`,
+      `<span class="m">H(X,Y) + H(Y)</span>`,
+      `<span class="m">H(X) + H(Y)</span>`
+    ],
+    a: 1,
+    x: `Average the per-value conditional entropies, weighted by <span class="m">p(y)</span>.`
+  },
+  {
+    t: `joint`,
+    q: `Which inequality is always true for conditional entropy?`,
+    o: [
+      `<span class="m">H(X|Y) ≥ H(X)</span>`,
+      `<span class="m">H(X|Y) ≤ H(X)</span>`,
+      `<span class="m">H(X|Y) = H(X)+H(Y)</span>`,
+      `<span class="m">H(X|Y) = 0</span>`
+    ],
+    a: 1,
+    x: `Conditioning on extra knowledge cannot increase uncertainty on average. Equality holds when X and Y are independent.`
+  },
+  {
+    t: `joint`,
+    q: `If X and Y are independent, then <span class="m">H(X|Y)</span> equals:`,
+    o: [`0`, `H(X)`, `H(Y)`, `H(X,Y)`],
+    a: 1,
+    x: `Knowing Y tells us nothing about X, so the remaining uncertainty is the original <span class="m">H(X)</span>.`
+  },
+  {
+    t: `joint`,
+    q: `If Y completely determines X, then <span class="m">H(X|Y)</span> is:`,
+    o: [`0`, `H(X)`, `H(Y)`, `H(X)+H(Y)`],
+    a: 0,
+    x: `Once Y is known there is no uncertainty about X. Perfect knowledge leaves zero conditional entropy.`
+  },
+  {
+    t: `joint`,
+    q: `For any discrete random variable X, <span class="m">H(X,X)</span> equals:`,
+    o: [`0`, `H(X)`, `2H(X)`, `H(X)<sup>2</sup>`],
+    a: 1,
+    x: `The second copy adds no new information: <span class="m">H(X,X)=H(X)+H(X|X)=H(X)</span>.`
+  },
+  {
+    t: `joint`,
+    q: `Which inequality expresses subadditivity of entropy?`,
+    o: [
+      `<span class="m">H(X,Y) ≤ H(X)+H(Y)</span>`,
+      `<span class="m">H(X,Y) ≥ H(X)+H(Y)</span>`,
+      `<span class="m">H(X|Y) ≥ H(X)</span>`,
+      `<span class="m">H(X) ≤ 0</span>`
+    ],
+    a: 0,
+    x: `Joint entropy never exceeds the sum of the individual entropies; equality holds for independent variables.`
+  },
+  {
+    t: `joint`,
+    q: `For any deterministic function <span class="m">g</span>, the entropy <span class="m">H(g(X))</span> satisfies:`,
+    o: [
+      `<span class="m">H(g(X)) ≥ H(X)</span>`,
+      `<span class="m">H(g(X)) = H(X)+1</span>`,
+      `<span class="m">H(g(X)) ≤ H(X)</span>`,
+      `<span class="m">H(g(X)) = 0</span>`
+    ],
+    a: 2,
+    x: `A function of X cannot create information. Equality holds if g is one-to-one on the support of X.`
+  },
+  {
+    t: `joint`,
+    q: `Which is the general chain rule for three variables?`,
+    o: [
+      `H(X₁,X₂,X₃) = H(X₁) + H(X₂) + H(X₃)`,
+      `H(X₁,X₂,X₃) = H(X₁) + H(X₂|X₁) + H(X₃|X₁,X₂)`,
+      `H(X₁,X₂,X₃) = H(X₁|X₂) + H(X₃)`,
+      `H(X₁,X₂,X₃) = H(X₁,X₂) − H(X₃)`
+    ],
+    a: 1,
+    x: `Add each variable's new information given all variables before it. This telescopes to the full joint entropy.`
+  },
+  {
+    t: `joint`,
+    q: `Which relation between conditional entropy and mutual information is correct?`,
+    o: [
+      `<span class="m">H(X|Y) = H(X) − H(Y)</span>`,
+      `<span class="m">H(X|Y) = H(X) − I(X;Y)</span>`,
+      `<span class="m">H(X|Y) = H(X) + I(X;Y)</span>`,
+      `<span class="m">H(X|Y) = I(X;Y) − H(X)</span>`
+    ],
+    a: 1,
+    x: `Rearrange <span class="m">I(X;Y)=H(X)−H(X|Y)</span>. Subtracting H(Y) directly is a common mistake.`
+  },
+
+  /* ---------- KL divergence ---------- */
+  {
+    t: `kl`,
+    q: `Relative entropy (KL divergence) is defined as:`,
+    o: [
+      `<span class="m">D(p‖q) = Σ p(x) log<sub>2</sub>(p(x)/q(x))</span>`,
+      `<span class="m">D(p‖q) = Σ q(x) log<sub>2</sub>(p(x)/q(x))</span>`,
+      `<span class="m">D(p‖q) = Σ p(x) q(x)</span>`,
+      `<span class="m">D(p‖q) = Σ (p(x) − q(x))</span>`
+    ],
+    a: 0,
+    x: `The expectation is taken under the true distribution p, comparing p with the assumed distribution q.`
+  },
+  {
+    t: `kl`,
+    q: `Which statement about <span class="m">D(p‖q)</span> is true?`,
+    o: [
+      `It can be negative`,
+      `It is always zero`,
+      `It is non-negative and zero iff p = q`,
+      `It is always symmetric`
+    ],
+    a: 2,
+    x: `Gibbs' inequality gives <span class="m">D(p‖q) ≥ 0</span>, with equality only when the two distributions are identical.`
+  },
+  {
+    t: `kl`,
+    q: `Which is NOT a property of relative entropy <span class="m">D(p‖q)</span>?`,
+    o: [
+      `It is non-negative`,
+      `It is zero when p = q`,
+      `It is symmetric: D(p‖q) = D(q‖p)`,
+      `It measures the extra cost of using q instead of p`
+    ],
+    a: 2,
+    x: `KL divergence is generally asymmetric, so it is not a true distance.`
+  },
+  {
+    t: `kl`,
+    q: `In source coding, if the true distribution is p but the code is designed for q, then <span class="m">D(p‖q)</span> represents:`,
+    o: [
+      `The number of symbols in the alphabet`,
+      `The extra number of bits paid because q is used instead of p`,
+      `The entropy of q alone`,
+      `The probability of error`
+    ],
+    a: 1,
+    x: `The KL divergence is the expected coding inefficiency — the extra bits caused by using the wrong distribution.`
+  },
+  {
+    t: `kl`,
+    q: `For the same distribution p, <span class="m">D(p‖p)</span> equals:`,
+    o: [`1`, `0`, `H(X)`, `Infinite`],
+    a: 1,
+    x: `Each term is <span class="m">log<sub>2</sub>1 = 0</span>, so the sum is zero.`
+  },
+  {
+    t: `kl`,
+    q: `Why is <span class="m">D(p‖q)</span> not a true distance?`,
+    o: [
+      `It can be negative`,
+      `It is not symmetric in general`,
+      `It is always infinite`,
+      `It is defined only for uniform distributions`
+    ],
+    a: 1,
+    x: `A distance must be symmetric; KL divergence is not, and it also does not satisfy the triangle inequality in general.`
+  },
+  {
+    t: `kl`,
+    q: `Which is the chain rule for relative entropy?`,
+    o: [
+      `D(p(x,y)‖q(x,y)) = D(p(y)‖q(y)) + D(p(x|y)‖q(x|y))`,
+      `D(p(x,y)‖q(x,y)) = D(p(x)‖q(x)) − D(p(y)‖q(y))`,
+      `D(p(x,y)‖q(x,y)) = D(p(x)‖q(x))·D(p(y)‖q(y))`,
+      `D(p(x,y)‖q(x,y)) = 0`
+    ],
+    a: 0,
+    x: `The divergence of the joint pair decomposes into the divergence of y plus the conditional divergence of x given y.`
+  },
+  {
+    t: `kl`,
+    q: `What happens to <span class="m">D(p‖q)</span> if <span class="m">q(x)=0</span> for some x where <span class="m">p(x)&gt;0</span>?`,
+    o: [`It is 0`, `It is 1`, `It becomes infinite`, `It becomes negative`],
+    a: 2,
+    x: `The term <span class="m">p(x) log<sub>2</sub>(p(x)/0)</span> diverges, so the divergence is infinite.`
+  },
+
+  /* ---------- Mutual information ---------- */
+  {
+    t: `mutual`,
+    q: `Mutual information <span class="m">I(X;Y)</span> can be written as:`,
+    o: [
+      `H(X)+H(Y)`,
+      `H(X)−H(X|Y)`,
+      `H(X|Y)−H(X)`,
+      `H(X,Y)+H(X)`
+    ],
+    a: 1,
+    x: `It is the reduction in uncertainty about X due to knowledge of Y. Equivalently <span class="m">H(Y)−H(Y|X)</span>.`
+  },
+  {
+    t: `mutual`,
+    q: `<span class="m">I(X;Y)=0</span> if and only if:`,
+    o: [`X and Y are disjoint`, `X and Y are independent`, `X = Y`, `H(X)=0`],
+    a: 1,
+    x: `Independent variables share no information: <span class="m">p(x,y)=p(x)p(y)</span>, so the KL form is zero.`
+  },
+  {
+    t: `mutual`,
+    q: `Which property does mutual information always satisfy?`,
+    o: [
+      `I(X;Y) = −I(Y;X)`,
+      `I(X;Y) = I(Y;X)`,
+      `I(X;Y) = H(X)+H(Y)`,
+      `I(X;Y) ≥ H(X)`
+    ],
+    a: 1,
+    x: `Mutual information is symmetric: the shared information does not depend on which variable is named first.`
+  },
+  {
+    t: `mutual`,
+    q: `Which relation follows from the Venn diagram of entropy quantities?`,
+    o: [
+      `H(X,Y) = H(X) + H(Y) + I(X;Y)`,
+      `I(X;Y) = H(X) + H(Y) − H(X,Y)`,
+      `H(X|Y) = H(X) + I(X;Y)`,
+      `H(X,Y) = H(X|Y) + H(Y|X)`
+    ],
+    a: 1,
+    x: `The union is <span class="m">H(X,Y)=H(X)+H(Y)−I(X;Y)</span>; rearranging gives the identity.`
+  },
+  {
+    t: `mutual`,
+    q: `For any random variable X, <span class="m">I(X;X)</span> equals:`,
+    o: [`0`, `H(X)`, `2H(X)`, `H(X|X)`],
+    a: 1,
+    x: `<span class="m">I(X;X)=H(X)−H(X|X)=H(X)−0=H(X)</span>.`
+  },
+  {
+    t: `mutual`,
+    q: `Which bound is always true for mutual information?`,
+    o: [
+      `I(X;Y) ≥ H(X)`,
+      `I(X;Y) ≤ min{H(X), H(Y)}`,
+      `I(X;Y) = H(X)+H(Y)`,
+      `I(X;Y) can be negative`
+    ],
+    a: 1,
+    x: `Since <span class="m">I(X;Y)=H(X)−H(X|Y) ≤ H(X)</span> and it is symmetric, it cannot exceed either marginal entropy.`
+  },
+  {
+    t: `mutual`,
+    q: `Conditional mutual information is defined as:`,
+    o: [
+      `<span class="m">I(X;Y|Z) = H(X|Z) − H(X|Y,Z)</span>`,
+      `<span class="m">I(X;Y|Z) = H(X) − H(Y)</span>`,
+      `<span class="m">I(X;Y|Z) = H(X,Y,Z)</span>`,
+      `<span class="m">I(X;Y|Z) = I(X;Y) + H(Z)</span>`
+    ],
+    a: 0,
+    x: `It is the reduction in uncertainty about X due to Y when Z is already known.`
+  },
+  {
+    t: `mutual`,
+    q: `Which is the chain rule for mutual information?`,
+    o: [
+      `<span class="m">I(X₁,…,X<sub>m</sub>;Y) = Σ<sub>i</sub> I(X<sub>i</sub>;Y|X<sub>i−1</sub>,…,X₁)</span>`,
+      `<span class="m">I(X₁,…,X<sub>m</sub>;Y) = H(X₁)+…+H(X<sub>m</sub>)</span>`,
+      `<span class="m">I(X₁,…,X<sub>m</sub>;Y) = I(X₁;Y) − I(X₂;Y)</span>`,
+      `<span class="m">I(X₁,…,X<sub>m</sub>;Y) = 0</span>`
+    ],
+    a: 0,
+    x: `The information a whole vector carries about Y is the sum of each component's new information given the previous components.`
+  },
+  {
+    t: `mutual`,
+    q: `Mutual information can be expressed as a KL divergence:`,
+    o: [
+      `I(X;Y) = D(p(x)‖p(y))`,
+      `I(X;Y) = D(p(x,y)‖p(x)p(y))`,
+      `I(X;Y) = D(p(x|y)‖p(y|x))`,
+      `I(X;Y) = D(p(x)‖p(x)p(y))`
+    ],
+    a: 1,
+    x: `It measures how far the joint distribution is from the product of the marginals. Independence makes the two equal and the divergence zero.`
+  },
+  {
+    t: `mutual`,
+    q: `Given <span class="m">H(X)=4</span>, <span class="m">H(Y)=3</span> and <span class="m">H(X,Y)=6</span>, what is <span class="m">I(X;Y)</span>?`,
+    o: [`0 bits`, `1 bit`, `3 bits`, `7 bits`],
+    a: 1,
+    x: `<span class="m">I = H(X) + H(Y) − H(X,Y) = 4 + 3 − 6 = 1</span> bit.`
+  },
+  {
+    t: `mutual`,
+    q: `If <span class="m">H(X)=5</span> bits and <span class="m">I(X;Y)=2</span> bits, what is <span class="m">H(X|Y)</span>?`,
+    o: [`2 bits`, `3 bits`, `5 bits`, `7 bits`],
+    a: 1,
+    x: `<span class="m">H(X|Y) = H(X) − I(X;Y) = 5 − 2 = 3</span> bits.`
+  }
+];
+
+/* =========================================================
+   Setup
+   ========================================================= */
+/* Keep the correct-answer letters balanced. Conceptual questions get a
+   deterministic option rotation; numeric answer sets keep ascending order. */
+const FIXED_OPTION_ORDER = new Set([19, 26, 27, 28, 29, 31, 32, 33, 37, 40, 41, 48, 49, 66, 71, 72]);
+(function balanceAnswerLetters() {
+  const targets = [];
+  // The fixed-order questions contribute A×2, B×10, C×4, D×0.
+  [16, 8, 14, 18].forEach((count, letter) => {
+    for (let i = 0; i < count; i += 1) targets.push(letter);
   });
 
-  (function () {
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.mcq'));
+  let seed = 20261207;
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  for (let i = targets.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [targets[i], targets[j]] = [targets[j], targets[i]];
+  }
 
-    function checkCard(card) {
-      var selected = card.querySelector('input[type="radio"]:checked');
-      if (!selected) return;
-
-      var correctValue = card.getAttribute('data-answer');
-      var selectedOption = selected.closest('.option');
-
-      card.querySelectorAll('.option').forEach(function (option) {
-        option.classList.remove('is-selected', 'is-correct', 'is-wrong');
-      });
-
-      if (selectedOption) selectedOption.classList.add('is-selected');
-
-      card.querySelectorAll('.option input[type="radio"]').forEach(function (radio) {
-        if (radio.value === correctValue) {
-          var correctOption = radio.closest('.option');
-          if (correctOption) correctOption.classList.add('is-correct');
-        }
-      });
-
-      var isCorrect = selected.value === correctValue;
-      if (!isCorrect && selectedOption) selectedOption.classList.add('is-wrong');
-
-      var status = card.querySelector('.mcq-status');
-      if (status) {
-        status.textContent = isCorrect ? 'Correct' : 'Not quite — check the explanation';
-        status.className = 'mcq-status ' + (isCorrect ? 'ok' : 'no');
-      }
-
-      var details = card.querySelector('.answer');
-      if (details) details.open = true;
+  let cursor = 0;
+  QUESTIONS.forEach((question, index) => {
+    if (FIXED_OPTION_ORDER.has(index + 1)) return;
+    const target = targets[cursor];
+    cursor += 1;
+    const shift = (question.a - target + 4) % 4;
+    if (shift !== 0) {
+      question.o = question.o.slice(shift).concat(question.o.slice(0, shift));
+      question.a = target;
     }
+  });
+})();
 
-    function clearCard(card) {
-      card.querySelectorAll('input[type="radio"]').forEach(function (radio) {
-        radio.checked = false;
-      });
-      card.querySelectorAll('.option').forEach(function (option) {
-        option.classList.remove('is-selected', 'is-correct', 'is-wrong');
-      });
-      var status = card.querySelector('.mcq-status');
-      if (status) {
-        status.textContent = '';
-        status.className = 'mcq-status';
+const byId = new Map();
+QUESTIONS.forEach((q, i) => {
+  q.id = i + 1;
+  q.search = [TOPICS[q.t].label, q.q, q.o.join(' '), q.x]
+    .join(' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+  byId.set(q.id, q);
+});
+const TOTAL = QUESTIONS.length;
+const LETTERS = `ABCD`;
+const STATUS_LABELS = { all: `Any status`, unanswered: `Unanswered`, wrong: `Missed`, correct: `Correct` };
+const STORAGE_KEY = `information-theory-quiz-v1`;
+
+const listEl = document.getElementById(`questionList`);
+const emptyState = document.getElementById(`emptyState`);
+const filterSummary = document.getElementById(`filterSummary`);
+const topicChips = document.getElementById(`topicChips`);
+const searchInput = document.getElementById(`searchInput`);
+const statusFilter = document.getElementById(`statusFilter`);
+const scoreCorrect = document.getElementById(`scoreCorrect`);
+const scoreTotal = document.getElementById(`scoreTotal`);
+const scoreSub = document.getElementById(`scoreSub`);
+const progressFill = document.getElementById(`progressFill`);
+const progressTrack = document.getElementById(`progressTrack`);
+const answeredLabel = document.getElementById(`answeredLabel`);
+const accuracyLabel = document.getElementById(`accuracyLabel`);
+const accuracyRing = document.getElementById(`accuracyRing`);
+const accuracyBig = document.getElementById(`accuracyBig`);
+const dashNote = document.getElementById(`dashNote`);
+const dashCorrect = document.getElementById(`dashCorrect`);
+const dashAnswered = document.getElementById(`dashAnswered`);
+const dashRemaining = document.getElementById(`dashRemaining`);
+const topicBreakdown = document.getElementById(`topicBreakdown`);
+const toast = document.getElementById(`toast`);
+
+const state = {
+  answers: {},
+  revealed: new Set(),
+  order: QUESTIONS.map(q => q.id),
+  topic: `all`,
+  status: `all`,
+  search: ``
+};
+
+/* =========================================================
+   Persistence
+   ========================================================= */
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+const saved = loadSaved();
+if (saved && typeof saved === `object`) {
+  if (saved.answers && typeof saved.answers === `object`) {
+    Object.keys(saved.answers).forEach(key => {
+      const id = Number(key);
+      const value = saved.answers[key];
+      const question = byId.get(id);
+      if (question && Number.isInteger(value) && value >= 0 && value < question.o.length) {
+        state.answers[id] = value;
       }
-      var details = card.querySelector('.answer');
-      if (details) details.open = false;
-    }
-
-    cards.forEach(function (card) {
-      card.querySelectorAll('input[type="radio"]').forEach(function (radio) {
-        radio.addEventListener('change', function () { checkCard(card); });
-      });
     });
+  }
+  if (Array.isArray(saved.revealed)) {
+    saved.revealed.forEach(rawId => {
+      const id = Number(rawId);
+      if (byId.has(id)) state.revealed.add(id);
+    });
+  }
+  if (Array.isArray(saved.order)) {
+    const seen = new Set();
+    const restored = [];
+    saved.order.forEach(rawId => {
+      const id = Number(rawId);
+      if (byId.has(id) && !seen.has(id)) {
+        seen.add(id);
+        restored.push(id);
+      }
+    });
+    QUESTIONS.forEach(q => {
+      if (!seen.has(q.id)) restored.push(q.id);
+    });
+    state.order = restored;
+  }
+}
 
-    var revealAll = document.getElementById('revealAll');
-    if (revealAll) {
-      revealAll.addEventListener('click', function () {
-        cards.forEach(function (card) {
-          var details = card.querySelector('.answer');
-          if (details) details.open = true;
-        });
-      });
-    }
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      answers: state.answers,
+      revealed: Array.from(state.revealed),
+      order: state.order
+    }));
+  } catch (error) {
+    /* Private mode or storage full: practice still works. */
+  }
+}
 
-    var resetQuiz = document.getElementById('resetQuiz');
-    if (resetQuiz) {
-      resetQuiz.addEventListener('click', function () {
-        cards.forEach(clearCard);
-        var section = document.getElementById('mcq');
-        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
+/* =========================================================
+   Rendering
+   ========================================================= */
+function renderTopicChips() {
+  const counts = {};
+  TOPIC_ORDER.forEach(key => { counts[key] = 0; });
+  QUESTIONS.forEach(q => { counts[q.t] = (counts[q.t] || 0) + 1; });
+  const chips = [
+    `<button class="chip" type="button" data-topic="all" aria-pressed="false">All <span class="count">${TOTAL}</span></button>`
+  ];
+  TOPIC_ORDER.forEach(key => {
+    chips.push(`<button class="chip" type="button" data-topic="${key}" aria-pressed="false">${TOPICS[key].label} <span class="count">${counts[key]}</span></button>`);
+  });
+  topicChips.innerHTML = chips.join(``);
+}
+
+function syncChips() {
+  topicChips.querySelectorAll(`.chip`).forEach(chip => {
+    const active = chip.dataset.topic === state.topic;
+    chip.classList.toggle(`is-active`, active);
+    chip.setAttribute(`aria-pressed`, String(active));
+  });
+}
+
+function statusHTML(question) {
+  const answer = state.answers[question.id];
+  if (answer === undefined) {
+    if (state.revealed.has(question.id)) {
+      return `<span class="mcq-status revealed" aria-live="polite">Answer revealed</span>`;
     }
-  })();
+    return `<span class="mcq-status" aria-live="polite"></span>`;
+  }
+  const correct = answer === question.a;
+  return `<span class="mcq-status ${correct ? `ok` : `no`}" aria-live="polite">${correct ? `✓ Correct` : `✕ Review`}</span>`;
+}
+
+function optionsHTML(question) {
+  const answer = state.answers[question.id];
+  const revealed = state.revealed.has(question.id);
+  const showAnswer = answer !== undefined || revealed;
+
+  return question.o.map((text, index) => {
+    const classes = [`option`];
+    if (answer === index) classes.push(`is-selected`);
+    if (showAnswer && index === question.a) classes.push(`is-correct`);
+    if (answer !== undefined && answer === index && answer !== question.a) classes.push(`is-wrong`);
+
+    let mark = ``;
+    if (showAnswer && index === question.a) mark = `✓`;
+    else if (answer !== undefined && answer === index && answer !== question.a) mark = `✕`;
+
+    return `
+      <label class="${classes.join(` `)}">
+        <input type="radio" name="q-${question.id}" value="${index}" ${answer === index ? `checked` : ``}>
+        <span class="letter">${LETTERS[index]}</span>
+        <span class="option-text">${text}</span>
+        <span class="mark" aria-hidden="true">${mark}</span>
+      </label>`;
+  }).join(``);
+}
+
+function cardHTML(question) {
+  const answer = state.answers[question.id];
+  const cardState = answer === undefined ? `` : (answer === question.a ? `correct` : `wrong`);
+  const isOpen = answer !== undefined || state.revealed.has(question.id);
+
+  return `
+    <article class="mcq" id="q-${question.id}" data-id="${question.id}" data-answered="${answer !== undefined}" data-state="${cardState}">
+      <div class="mcq-head">
+        <span class="mcq-num">${String(question.id).padStart(2, `0`)}</span>
+        <span class="mcq-topic">${TOPICS[question.t].label}</span>
+        ${statusHTML(question)}
+      </div>
+      <h3 class="mcq-q" id="q-title-${question.id}">${question.q}</h3>
+      <div class="options" role="radiogroup" aria-labelledby="q-title-${question.id}">
+        ${optionsHTML(question)}
+      </div>
+      <details class="answer"${isOpen ? ` open` : ``}>
+        <summary>
+          <span class="summary-closed">Show answer &amp; explanation</span>
+          <span class="summary-open">Hide answer &amp; explanation</span>
+        </summary>
+        <div class="answer-body">
+          <p class="answer-line"><span class="answer-badge">Answer ${LETTERS[question.a]}</span>${question.x}</p>
+        </div>
+      </details>
+    </article>`;
+}
+
+function matchesFilters(question) {
+  if (state.topic !== `all` && question.t !== state.topic) return false;
+
+  const answer = state.answers[question.id];
+  if (state.status === `unanswered` && answer !== undefined) return false;
+  if (state.status === `correct` && answer !== question.a) return false;
+  if (state.status === `wrong` && !(answer !== undefined && answer !== question.a)) return false;
+
+  if (state.search) {
+    const terms = state.search.toLowerCase().split(/\s+/).filter(Boolean);
+    for (const term of terms) {
+      if (!question.search.includes(term)) return false;
+    }
+  }
+  return true;
+}
+
+function updateFilterSummary(count) {
+  const parts = [];
+  if (state.topic !== `all`) parts.push(TOPICS[state.topic].label);
+  if (state.status !== `all`) parts.push(STATUS_LABELS[state.status]);
+  if (state.search) parts.push(`search: “${state.search}”`);
+  const suffix = parts.length ? ` · ${parts.join(` · `)}` : ``;
+  filterSummary.textContent = `Showing ${count} of ${TOTAL} questions${suffix}`;
+}
+
+function renderList() {
+  const visible = state.order.map(id => byId.get(id)).filter(matchesFilters);
+  listEl.innerHTML = visible.map(cardHTML).join(``);
+  emptyState.hidden = visible.length !== 0;
+  updateFilterSummary(visible.length);
+}
+
+function stats() {
+  const answeredIds = Object.keys(state.answers).map(Number);
+  const answered = answeredIds.length;
+  const correct = answeredIds.reduce((sum, id) => {
+    const question = byId.get(id);
+    return sum + (question && state.answers[id] === question.a ? 1 : 0);
+  }, 0);
+  return {
+    answered,
+    correct,
+    accuracy: answered ? Math.round((correct / answered) * 100) : 0,
+    remaining: TOTAL - answered
+  };
+}
+
+function updateStats() {
+  const s = stats();
+  scoreCorrect.textContent = s.correct;
+  scoreTotal.textContent = TOTAL;
+  scoreSub.textContent = s.answered
+    ? `${s.answered} answered · ${s.accuracy}% accuracy`
+    : `No answers yet`;
+  progressFill.style.width = `${(s.answered / TOTAL) * 100}%`;
+  progressTrack.setAttribute(`aria-valuenow`, String(s.answered));
+  progressTrack.setAttribute(`aria-valuemax`, String(TOTAL));
+  answeredLabel.textContent = `${s.answered} of ${TOTAL} answered`;
+  accuracyLabel.textContent = `${s.correct} correct`;
+}
+
+function updateDashboard() {
+  const s = stats();
+  accuracyRing.style.setProperty(`--pct`, s.answered ? s.accuracy : 0);
+  accuracyBig.textContent = s.answered ? `${s.accuracy}%` : `—`;
+  dashCorrect.textContent = s.correct;
+  dashAnswered.textContent = s.answered;
+  dashRemaining.textContent = s.remaining;
+
+  if (!s.answered) {
+    dashNote.textContent = `Answer your first question to start tracking accuracy.`;
+  } else if (s.remaining === 0) {
+    dashNote.textContent = `Bank complete — ${s.correct} of ${TOTAL} correct (${s.accuracy}%).`;
+  } else {
+    dashNote.textContent = `${s.remaining} question${s.remaining === 1 ? `` : `s`} still unanswered. Accuracy updates after every answer.`;
+  }
+
+  topicBreakdown.innerHTML = TOPIC_ORDER.map(key => {
+    const questions = QUESTIONS.filter(question => question.t === key);
+    const answered = questions.filter(question => state.answers[question.id] !== undefined).length;
+    const correct = questions.filter(question => state.answers[question.id] === question.a).length;
+    const width = Math.round((correct / questions.length) * 100);
+    return `
+      <div class="topic-stat" title="${correct} correct and ${answered} answered out of ${questions.length}">
+        <div class="topic-stat-head">
+          <span>${TOPICS[key].label}</span>
+          <span>${correct} / ${questions.length}</span>
+        </div>
+        <div class="mini-track" aria-hidden="true"><span style="width:${width}%"></span></div>
+      </div>`;
+  }).join(``);
+}
+
+function applyCardState(card, question) {
+  const answer = state.answers[question.id];
+  const revealed = state.revealed.has(question.id);
+  const showAnswer = answer !== undefined || revealed;
+
+  card.dataset.answered = String(answer !== undefined);
+  card.dataset.state = answer === undefined ? `` : (answer === question.a ? `correct` : `wrong`);
+
+  card.querySelectorAll(`.option`).forEach((option, index) => {
+    option.classList.toggle(`is-selected`, answer === index);
+    option.classList.toggle(`is-correct`, showAnswer && index === question.a);
+    option.classList.toggle(`is-wrong`, answer !== undefined && answer === index && answer !== question.a);
+    const mark = option.querySelector(`.mark`);
+    if (mark) {
+      if (showAnswer && index === question.a) mark.textContent = `✓`;
+      else if (answer !== undefined && answer === index && answer !== question.a) mark.textContent = `✕`;
+      else mark.textContent = ``;
+    }
+  });
+
+  const status = card.querySelector(`.mcq-status`);
+  if (status) {
+    if (answer === undefined) {
+      status.textContent = revealed ? `Answer revealed` : ``;
+      status.className = `mcq-status${revealed ? ` revealed` : ``}`;
+    } else {
+      const correct = answer === question.a;
+      status.textContent = correct ? `✓ Correct` : `✕ Review`;
+      status.className = `mcq-status ${correct ? `ok` : `no`}`;
+    }
+  }
+
+  const details = card.querySelector(`.answer`);
+  if (details && showAnswer) details.open = true;
+}
+
+/* =========================================================
+   Interactions
+   ========================================================= */
+const reduceMotion = window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+let toastTimer = null;
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add(`show`);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove(`show`), 2600);
+}
+
+topicChips.addEventListener(`click`, event => {
+  const chip = event.target.closest(`.chip`);
+  if (!chip) return;
+  state.topic = chip.dataset.topic;
+  syncChips();
+  renderList();
+});
+
+searchInput.addEventListener(`input`, event => {
+  state.search = event.target.value.trim();
+  renderList();
+});
+
+statusFilter.addEventListener(`change`, event => {
+  state.status = event.target.value;
+  renderList();
+});
+
+listEl.addEventListener(`change`, event => {
+  const input = event.target.closest(`input[type="radio"]`);
+  if (!input) return;
+  const card = input.closest(`.mcq`);
+  if (!card) return;
+  const question = byId.get(Number(card.dataset.id));
+  if (!question) return;
+
+  state.answers[question.id] = Number(input.value);
+  save();
+  applyCardState(card, question);
+  updateStats();
+  updateDashboard();
+});
+
+document.getElementById(`shuffleBtn`).addEventListener(`click`, () => {
+  for (let i = state.order.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+  }
+  save();
+  renderList();
+  showToast(`Questions shuffled`);
+});
+
+document.getElementById(`revealBtn`).addEventListener(`click`, () => {
+  QUESTIONS.forEach(question => state.revealed.add(question.id));
+  save();
+  renderList();
+  showToast(`All explanations revealed`);
+});
+
+document.getElementById(`resetBtn`).addEventListener(`click`, () => {
+  const s = stats();
+  if ((s.answered > 0 || state.revealed.size > 0) && !window.confirm(`Reset all answers, explanations and progress?`)) {
+    return;
+  }
+  state.answers = {};
+  state.revealed = new Set();
+  state.order = QUESTIONS.map(question => question.id);
+  state.topic = `all`;
+  state.status = `all`;
+  state.search = ``;
+  searchInput.value = ``;
+  statusFilter.value = `all`;
+  syncChips();
+  save();
+  renderList();
+  updateStats();
+  updateDashboard();
+  showToast(`Practice bank reset`);
+  document.getElementById(`quiz`).scrollIntoView({ behavior: reduceMotion ? `auto` : `smooth`, block: `start` });
+});
+
+document.getElementById(`nextBtn`).addEventListener(`click`, () => {
+  const cards = Array.from(listEl.querySelectorAll(`.mcq`));
+  const target = cards.find(card => card.dataset.answered !== `true`);
+  if (!target) {
+    showToast(cards.length ? `Every visible question is answered. Try another filter.` : `No questions in this view.`);
+    return;
+  }
+  target.scrollIntoView({ behavior: reduceMotion ? `auto` : `smooth`, block: `center` });
+  target.classList.remove(`pulse`);
+  void target.offsetWidth;
+  target.classList.add(`pulse`);
+  setTimeout(() => target.classList.remove(`pulse`), 1000);
+  const firstRadio = target.querySelector(`input[type="radio"]`);
+  if (firstRadio) firstRadio.focus({ preventScroll: true });
+});
+
+document.getElementById(`clearFilters`).addEventListener(`click`, () => {
+  state.topic = `all`;
+  state.status = `all`;
+  state.search = ``;
+  searchInput.value = ``;
+  statusFilter.value = `all`;
+  syncChips();
+  renderList();
+});
+
+/* =========================================================
+   Init
+   ========================================================= */
+document.querySelectorAll(`[data-question-total]`).forEach(el => { el.textContent = TOTAL; });
+renderTopicChips();
+syncChips();
+renderList();
+updateStats();
+updateDashboard();
 </script>
 
 </body>
